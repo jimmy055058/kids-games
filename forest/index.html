@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小腦袋森林</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="icon" href="../icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2a2148">
+<style>
+:root{color-scheme:light;--ink:#2a2148;--indigo:#3d3573;--cream:#fff6e0;--coral:#ff7d6e;--yellow:#ffc845;--go:#e8432e}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:#2a2148;color:var(--ink);font:17px/1.55 Huninn,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;overflow-x:clip;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px var(--ink)}
+svg{display:block}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+
+/* 首頁 */
+.sky{background:linear-gradient(#4fc0e6,#c4eff0);padding:26px 16px 0;text-align:center;position:relative;overflow:hidden}
+.sky>*{position:relative}
+.sky .sun{position:absolute;width:190px;right:-46px;top:-52px}
+.sky .cloud{position:absolute;width:150px;left:-38px;top:92px}
+h1{font-size:clamp(42px,12vw,60px);line-height:1.05;font-weight:400}
+.next{margin:10px auto 0;max-width:20em}
+.count{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;border-radius:99px;padding:4px 16px 4px 10px;font-size:20px;margin-top:12px}
+.count svg{width:28px}
+.friends{display:flex;flex-wrap:wrap;justify-content:center;max-width:720px;margin:14px auto 24px}
+.friends svg{width:clamp(58px,17vw,92px);margin:-4px -3px}
+.hill{display:block;color:var(--ink);text-decoration:none;position:relative;margin-top:-40px;padding:28px 16px 58px;background:var(--c);border-radius:50% 50% 0 0/38px 38px 0 0}
+.hill:nth-of-type(even){border-radius:30% 70% 0 0/38px 34px 0 0}
+.hill>div{max-width:720px;margin:auto}
+.hill h2{font-size:clamp(28px,8vw,40px);line-height:1.15;font-weight:400;display:inline-block;margin-right:10px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px;margin-top:12px}
+.tile{color:inherit;text-decoration:none;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;border-radius:20px}
+.tile svg{height:clamp(84px,23vw,140px);width:100%;overflow:visible}
+.tile b{font-weight:400;font-size:17px;line-height:1.3;margin-top:8px}.big1 b{font-size:20px}
+.tile small{font-size:14px;line-height:1.3;min-height:18px}
+.big1{grid-column:span 2}
+.tile:active svg{transform:scale(.94)}
+.tag{display:inline-block;margin-top:8px;background:var(--ink);color:#fff;border-radius:99px;padding:2px 13px;font-size:15px}
+.hill.dark{color:#fff}.hill.dark .tag{background:var(--yellow);color:var(--ink)}
+.adults{background:var(--ink);color:#fff;margin-top:-40px;position:relative;border-radius:50% 50% 0 0/38px 38px 0 0;padding:44px 16px 40px}
+.adults>*{max-width:720px;margin-inline:auto}
+.adults h2{font-size:32px;line-height:1.1;font-weight:400;margin-bottom:10px}
+.adults h3{font-size:22px;font-weight:400;color:var(--yellow);margin:22px auto 6px}#sync{margin-bottom:12px}#sync::before,#off::before{content:'';display:inline-block;width:12px;height:12px;border-radius:50%;background:#ffc845;margin-right:8px}#sync[data-k=ok]::before,#off[data-k=ok]::before{background:#7fdc8a}#sync[data-k=no]::before{background:#a9a2cc}
+#mvMsg{margin-top:10px}.mv{display:flex;gap:10px;margin-top:12px}.mv[hidden]{display:none}.mv textarea{flex:1;min-width:0;border:0;border-radius:16px;padding:10px 14px;font:18px/1.4 inherit;font-family:inherit;color:var(--ink);background:#fff6e0;resize:none;word-break:break-all}.mv button{flex:none;min-height:48px;padding:0 18px;border-radius:16px;background:var(--yellow);color:var(--ink)}
+.adults dl{margin:0 0 14px}.adults #tips{margin-block:16px}.adults summary{font-size:20px;min-height:48px;display:flex;align-items:center;cursor:pointer;border-bottom:1px solid #574c86}.adults summary::before{content:'';border:6px solid transparent;border-left-color:var(--yellow);margin-right:8px}.adults [open]>summary::before{transform:rotate(90deg)}
+.adults dt{font-size:21px;color:var(--yellow);margin-top:16px}
+.adults dd{margin:0}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{min-height:48px;padding:0 20px;border-radius:99px;background:#fff;color:var(--ink)}
+.opts button[aria-pressed=false]{background:#574c86;color:#fff}
+
+/* 遊戲畫面 */
+#play{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--c);overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:8px 12px;width:100%;max-width:760px;margin:auto;flex:none;position:relative;z-index:2}
+.bar h2 small{display:block;font-size:14px;margin-top:2px}
+.bar h2{flex:1;font-size:22px;font-weight:400;text-align:center;line-height:1.1}
+.ic{width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 4px 0 #0003}
+.ic svg{width:28px;height:28px}
+.ic:active,.big:active,.key:active{transform:translateY(3px);box-shadow:none}
+.ask{flex:none;position:relative;z-index:2;margin:2px auto 4px;width:calc(100% - 24px);max-width:600px;background:#fff;color:var(--ink);border-radius:24px;padding:9px 18px;font-size:19px;line-height:1.35;text-align:center;min-height:46px;text-wrap:balance}
+.modes{flex:none;display:flex;gap:4px;margin:4px auto;background:#0003;border-radius:99px;padding:4px;position:relative;z-index:2}
+.modes button{min-height:44px;padding:0 20px;border-radius:99px;color:var(--t,var(--ink))}
+.modes [aria-pressed=true]{background:#fff;color:var(--ink)}
+#stage{flex:1;min-height:0;position:relative;display:grid;place-items:center;overflow:hidden;padding:6px 10px}
+#stage>svg{width:100%;height:100%;max-width:720px;overflow:visible;position:absolute;inset:0;margin:auto}
+#tray{flex:none;background:var(--cream);color:var(--ink);border-radius:28px 28px 0 0;padding:14px 12px max(16px,env(safe-area-inset-bottom));position:relative;z-index:2}
+#tray>*{max-width:560px;margin-inline:auto}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.key{flex:1 1 0;max-width:92px;height:66px;border-radius:20px;background:#fff;box-shadow:0 5px 0 #e2cfa0;display:grid;place-items:center}
+.key svg{width:44px;height:44px}
+.big{min-height:62px;padding:0 26px;border-radius:22px;background:var(--go);color:#fff;font-size:24px;box-shadow:0 5px 0 #a92716}
+.big.soft{background:#fff;color:var(--ink);box-shadow:0 5px 0 #e2cfa0}
+.big:disabled,.key:disabled{opacity:.4}
+.slots{min-height:42px;margin-bottom:12px;gap:4px;flex-wrap:nowrap}
+.slot{width:42px;height:42px;border-radius:13px;border:3px dashed #d9c48f;display:grid;place-items:center;flex:0 1 42px}
+.slot svg{width:28px}
+.slots.two{flex-wrap:wrap;max-width:290px}.slots.two .slot{flex:0 0 42px}
+.key[aria-pressed=true]{background:var(--yellow);box-shadow:inset 0 0 0 4px var(--ink)}
+.qc{display:flex;align-items:center;gap:4px;background:#fff;border-radius:16px;min-height:50px;padding:3px 12px 3px 5px;font-size:16px;box-shadow:0 3px 0 #e2cfa0}.qc svg{width:44px}
+.meter{width:100%;height:16px;border-radius:9px;background:#e6d3a3;overflow:hidden}.meter i{display:block;height:100%;border-radius:9px;background:var(--yellow)}
+.slot.on{border:0;background:var(--yellow)}
+.slot.now{background:var(--ink);--a:#fff;transform:scale(1.12)}
+.slot.bad{background:var(--coral)}
+.opt{width:84px;height:84px;border-radius:24px;background:#fff;box-shadow:0 5px 0 #e2cfa0}
+.opt svg{width:100%;height:100%}
+.opt.no{opacity:.35}
+.crate{width:62px;height:62px}
+.crate svg{width:100%;height:100%;overflow:visible}
+.crate.gone{visibility:hidden}
+.note{text-align:center;margin-bottom:10px}
+.mons{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;position:absolute;inset:6px 10px;max-width:560px;margin:auto;grid-auto-rows:minmax(0,1fr)}
+.mons button{position:relative;border-radius:24px;min-height:0;transition:opacity .3s,transform .3s}
+.mons svg{width:100%;height:100%;position:absolute;inset:0}
+.mons .out{opacity:.22;transform:scale(.62)}
+.clue{display:flex;align-items:center;justify-content:center;gap:14px;font-size:27px;line-height:1.2}
+.clue svg{width:88px;height:88px;flex:none;background:#fff;border-radius:22px}
+.chips{gap:4px;margin-bottom:14px;flex-wrap:nowrap}
+.chips button{flex:1 1 0;max-width:64px;height:48px;background:#fff;border-radius:14px;padding:3px;box-shadow:0 3px 0 #e2cfa0}.chips svg{width:100%;height:100%}
+.paint{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;border:5px solid transparent}
+.paint svg{width:100%;height:100%}
+.paint[aria-pressed=true]{border-color:var(--ink);transform:scale(1.1)}
+.spot{cursor:pointer;outline:none}.spot:focus-visible .hit{stroke:#fff;stroke-width:4}
+
+.shake{animation:sh .45s}.glow{animation:gl .8s 4 alternate}.pop{animation:pp .45s}
+svg .shake,svg .glow,svg .pop{transform-box:fill-box;transform-origin:center}
+@keyframes sh{25%{transform:translateX(-7px) rotate(-4deg)}50%{transform:translateX(7px) rotate(4deg)}75%{transform:translateX(-5px)}}
+@keyframes gl{to{transform:scale(1.18)}}
+@keyframes pp{0%{transform:scale(.3)}70%{transform:scale(1.15)}}
+.mover{transition:transform .42s ease-in-out}
+.beam{transition:transform .7s cubic-bezier(.3,1.5,.5,1);transform-origin:200px 216px}
+.leave{animation:lv 1.3s ease-in forwards}@keyframes lv{to{transform:translateX(-900px)}}
+.lift{animation:lf 1.3s .15s ease-in forwards}@keyframes lf{to{transform:translateY(-700px)}}
+.flap{animation:fl .32s 5 alternate ease-in-out;transform-origin:200px 160px}@keyframes fl{to{transform:scaleX(.45)}}
+
+/* 過關 */
+#win{position:fixed;inset:0;background:#2a2148d9;display:grid;place-items:center;padding:16px;z-index:9;overflow:hidden}
+.card{background:var(--cream);border-radius:36px;padding:22px 22px 26px;text-align:center;width:100%;max-width:370px;position:relative;z-index:1;animation:pp .4s}
+.card h2{text-wrap:balance;font-size:32px;line-height:1.15;font-weight:400}
+.card p{margin-top:8px;font-size:18px}
+.card .who{width:140px;margin:auto}
+.card .row{margin-top:18px;flex-direction:column}
+.dots{display:flex;justify-content:center;gap:3px;margin-top:10px}.dots svg{width:30px}
+.bit{position:absolute;top:-30px;width:14px;height:20px;border-radius:4px;animation:fall 2.6s linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(500deg)}}
+@media(max-height:620px){.ask{font-size:17px;padding:6px 14px;min-height:0}.key,.big{height:54px;min-height:54px}.opt{width:70px;height:70px}.clue svg{width:64px;height:64px}#tray{padding-top:10px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}.bit{display:none}}
+</style>
+</head>
+<body>
+<main id="home">
+  <header class="sky">
+    <svg class="sun" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#fff" opacity=".25"/><circle cx="100" cy="100" r="70" fill="#ffd95a"/></svg>
+    <svg class="cloud" viewBox="0 0 150 60" aria-hidden="true"><path d="M20 58a18 18 0 0 1 4-36 28 28 0 0 1 52-6 22 22 0 0 1 36 12 15 15 0 0 1 14 30z" fill="#fff" opacity=".85"/></svg>
+    <h1>小腦袋森林</h1>
+    <div class="count"><span id="starIc"></span><span id="stars">0</span></div>
+    <p class="next" id="next"></p>
+    <div class="friends" id="friends"></div>
+  </header>
+  <nav id="bands" aria-label="選一個遊戲"></nav>
+  <a class="hill" id="isle" href="../english/" style="--c:#19a9b8;color:#fff"></a>
+  <section class="adults">
+    <h2>給爸爸媽媽</h2>
+    <p>沒有倒數，也不會輸。試錯了可以馬上再試，燈泡隨時給提示。答得順會慢慢變難，試了很多次就停在一樣的難度。</p>
+    <h3>換一台裝置接著玩</h3>
+    <p id="sync" role="status"></p>
+    <div class="opts"><button id="mvOut">拿搬家密碼</button><button id="mvGo">輸入搬家密碼</button></div>
+    <div class="mv" id="mvBox" hidden><textarea id="mvCode" rows="2" readonly aria-label="搬家密碼"></textarea><button id="mvCopy">複製</button></div>
+    <form class="mv" id="mvIn" hidden><textarea id="mvText" rows="2" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="貼上搬家密碼" placeholder="把密碼貼在這裡"></textarea><button>搬過來</button></form>
+    <p id="mvMsg" role="status"></p>
+    <h3>離線玩</h3>
+    <p id="off" role="status"></p>
+    <p><a href="../" style="color:inherit">回到選單</a>可以看怎麼加到手機主畫面。</p>
+    <div id="tips"></div>
+    <p style="margin-bottom:8px">說話的聲音，點一下試聽</p><div class="opts" id="who" style="margin-bottom:20px"></div>
+    <div class="opts"><button id="oVoice"></button><button id="oSound"></button><button id="oReset">從頭開始</button></div>
+  </section>
+</main>
+
+<main id="play" hidden>
+  <div class="bar"><button class="ic" id="bBack" aria-label="回森林"></button><h2 id="ttl"></h2><button class="ic" id="bHint" aria-label="給我提示"></button><button class="ic" id="bSay" aria-label="再唸一次"></button></div>
+  <div class="modes" id="modes"><button id="mSolo">自己玩</button><button id="mDuo">跟爸媽玩</button></div>
+  <p class="ask" id="ask" aria-live="polite"></p>
+  <div id="stage"></div>
+  <div id="tray"></div>
+</main>
+<div id="win" role="dialog" aria-modal="true" aria-labelledby="wT" hidden></div>
+
+<script>
+const $=i=>document.getElementById(i), R=n=>Math.floor(Math.random()*n), pick=a=>a[R(a.length)];
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=R(i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+const range=n=>[...Array(n).keys()], INK='#2a2148';
+
+/* ---------- 存檔、聲音 ---------- */
+let S={stars:0,lv:{},voice:true,sound:true};
+try{S={...S,...JSON.parse(localStorage.getItem('brain-forest')||'{}')}}catch(e){}
+const keep=()=>{try{localStorage.setItem('brain-forest',JSON.stringify(S))}catch(e){}};
+let saved=()=>{};const save=()=>{keep();saved()};
+let ac;
+function tone(notes,type='triangle',gap=.1){
+  if(!S.sound)return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended')ac.resume();
+    notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*gap;o.type=type;o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.24);
+      o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.26)});
+  }catch(e){}
+}
+const tap=()=>tone([520]), good=()=>tone([660,880]), oops=()=>tone([330,290],'sine'), yay=()=>tone([523,659,784,1047,1319]);
+/* 預錄語音：LINES 的第 i 句是 voice-<代號>.mp3 裡 CUT[代號][i] 到 [i+1] 的位元組；台詞有改就要重錄 */
+const VO=[['a','活潑姐姐'],['b','溫柔姐姐'],['c','大哥哥']];
+const LINES=["你好，我們一起玩吧！", "牠是紅色的。", "牠是黃色的。", "牠是藍色的。", "牠不是紅色的。", "牠不是黃色的。", "牠不是藍色的。", "牠有一隻眼睛。", "牠有兩隻眼睛。", "牠有三隻眼睛。", "牠沒有一隻眼睛。", "牠沒有兩隻眼睛。", "牠沒有三隻眼睛。", "牠有戴帽子。", "牠沒有戴帽子。", "牠有尖尖的牙齒。", "牠沒有尖牙齒。", "這隻是紅色的，可能是牠，先留著！", "這隻是黃色的，可能是牠，先留著！", "這隻是藍色的，可能是牠，先留著！", "這隻不是紅色的，可能是牠，先留著！", "這隻不是黃色的，可能是牠，先留著！", "這隻不是藍色的，可能是牠，先留著！", "這隻有一隻眼睛，可能是牠，先留著！", "這隻有兩隻眼睛，可能是牠，先留著！", "這隻有三隻眼睛，可能是牠，先留著！", "這隻沒有一隻眼睛，可能是牠，先留著！", "這隻沒有兩隻眼睛，可能是牠，先留著！", "這隻沒有三隻眼睛，可能是牠，先留著！", "這隻有戴帽子，可能是牠，先留著！", "這隻沒有戴帽子，可能是牠，先留著！", "這隻有尖尖的牙齒，可能是牠，先留著！", "這隻沒有尖牙齒，可能是牠，先留著！", "看看會跳的這隻，牠是紅色的嗎？", "看看會跳的這隻，牠是黃色的嗎？", "看看會跳的這隻，牠是藍色的嗎？", "看看會跳的這隻，牠不是紅色的嗎？", "看看會跳的這隻，牠不是黃色的嗎？", "看看會跳的這隻，牠不是藍色的嗎？", "看看會跳的這隻，牠有一隻眼睛嗎？", "看看會跳的這隻，牠有兩隻眼睛嗎？", "看看會跳的這隻，牠有三隻眼睛嗎？", "看看會跳的這隻，牠沒有一隻眼睛嗎？", "看看會跳的這隻，牠沒有兩隻眼睛嗎？", "看看會跳的這隻，牠沒有三隻眼睛嗎？", "看看會跳的這隻，牠有戴帽子嗎？", "看看會跳的這隻，牠沒有戴帽子嗎？", "看看會跳的這隻，牠有尖尖的牙齒嗎？", "看看會跳的這隻，牠沒有尖牙齒嗎？", "有戴帽子嗎？", "有尖牙齒嗎？", "是紅色嗎？", "是黃色嗎？", "是藍色嗎？", "有一隻眼睛嗎？", "有兩隻眼睛嗎？", "有三隻眼睛嗎？", "你排了 1 步，小狐狸到家了。", "你排了 2 步，小狐狸到家了。", "你排了 3 步，小狐狸到家了。", "你排了 4 步，小狐狸到家了。", "你排了 5 步，小狐狸到家了。", "你排了 6 步，小狐狸到家了。", "你排了 7 步，小狐狸到家了。", "你排了 8 步，小狐狸到家了。", "加起來剛好是 3。", "加起來剛好是 4。", "加起來剛好是 5。", "加起來剛好是 6。", "加起來剛好是 7。", "加起來剛好是 8。", "加起來剛好是 9。", "加起來剛好是 10。", "哇，小兔子來了！", "哇，小熊來了！", "哇，小青蛙來了！", "哇，小豬來了！", "哇，小熊貓來了！", "哇，小貓來了！", "哇，小雞來了！", "你一直試，成功了！", "你想得好仔細！", "哇，你發現了！", "好聰明的方法！", "做到了！", "誰偷吃餅乾？", "新線索！", "把不是的點掉！", "幫小狐狸先拿草莓，再走回家！", "按箭頭排出路，再按出發，帶小狐狸回家！", "哎呀，這一步走不過去。", "點一下紅色箭頭就能拿掉。", "先拿草莓才能回家喔！", "還沒走到，再加幾步看看！", "跟著白色腳印走走看！", "數數看點點，空空的車廂要放哪一個？", "看看火車的排列，空空的車廂要放什麼？", "小火車裝好貨，出發囉！", "不是這個，從第一節車廂開始唸唸看！", "一個一個數，點點每次都差一個喔！", "框框裡是同一組，會一直重複喔！", "把箱子放到右邊，讓翹翹板變平平的！", "右邊太重了！", "點一下上面的箱子可以拿下來。", "左邊還比較重，再放一個看看！", "試試看會跳的那個箱子！", "先把會跳的箱子拿下來！", "你用線索找到愛吃餅乾的怪獸了！", "爸媽在心裡偷偷選一隻。", "小朋友問問題，把不是的點掉！", "猜對了嗎？", "下一題換小朋友選，爸媽來猜！", "爸媽先畫左邊的翅膀，畫好按換你了！", "選顏色，把右邊的翅膀畫得跟左邊像照鏡子！", "換小朋友！", "把右邊畫得跟左邊像照鏡子！", "左邊已經畫好了，來畫右邊！", "先畫左邊的翅膀喔！", "兩邊一模一樣，蝴蝶飛起來了！", "快好了！", "會動的點點再看看，再點一下可以擦掉。", "點翅膀上的圓圈，畫你喜歡的樣子！", "這一格左邊是空的，點一下擦掉它！", "看看會跳的兩個點點，它們要一樣！"];
+const au=new Audio();let turn=0,open=false;
+const CUT={"a":[0,13917,25386,37287,48900,61521,74142,87195,99672,112293,124482,137823,151740,164793,175974,188739,202368,215421,244026,272487,300948,330561,360030,390219,419544,449301,478050,508527,539436,569769,597942,627555,658176,688509,715386,742263,769284,797025,824910,852651,880968,909285,937458,966783,996396,1025433,1051446,1078899,1108368,1136109,1146426,1157319,1167204,1176657,1186398,1198731,1211064,1224261,1247394,1271247,1294956,1318953,1342662,1366659,1390224,1413933,1427850,1441911,1455972,1470033,1483806,1497291,1511496,1525557,1537746,1549215,1561692,1572729,1584918,1595955,1607280,1620909,1634250,1645287,1657332,1666641,1677246,1686123,1697592,1724181,1754946,1771023,1789692,1805913,1822566,1840659,1870704,1901901,1924746,1947015,1972164,1999617,2028366,2039979,2058648,2084661,2102610,2120559,2142252,2159049,2184054,2192931,2219664,2249421,2274426,2284887,2304132,2328993,2344062,2368923,2378232,2410581,2438322,2466927,2493660],"b":[0,15501,27690,39735,51636,65697,79326,93387,106872,120357,133698,148623,163980,178905,190950,204291,219360,233277,262890,292503,322260,352593,383070,413835,445032,475797,507138,538911,570972,602745,632070,662259,694896,725949,754410,782727,811044,840369,869262,898443,928200,958245,987858,1019055,1050396,1081881,1109334,1138227,1168848,1198317,1209066,1220679,1230996,1241457,1251486,1264539,1277736,1291509,1314930,1338927,1363068,1387209,1411206,1435347,1459200,1483341,1497978,1512759,1527828,1543185,1557822,1572603,1588104,1603173,1616658,1629135,1642764,1654521,1668150,1680051,1691952,1706157,1719786,1731687,1745316,1753185,1765374,1774827,1787304,1813893,1847394,1864479,1885740,1905273,1924662,1943763,1975392,2008461,2032170,2056743,2084628,2113953,2145870,2157771,2180760,2207637,2228610,2249295,2273868,2292825,2317398,2326851,2353728,2385213,2414538,2425719,2448276,2473713,2490222,2516379,2524680,2558325,2587362,2615823,2645436],"c":[0,12045,21210,30663,39684,49713,59742,69627,79656,89973,100146,111183,122796,134121,143286,153027,165360,175821,197658,219783,241476,265185,288894,312171,335304,359301,382866,407439,432588,457593,479574,502995,528000,552141,573402,594663,615636,637761,659886,682011,703992,726549,749106,772671,796236,819513,840054,861459,885600,908013,916458,925767,933924,942225,950094,959835,970008,980037,997986,1015647,1033596,1051689,1069638,1087443,1105536,1123629,1136106,1148727,1161060,1173393,1186158,1198347,1210968,1223733,1234338,1243647,1253964,1262841,1273158,1282323,1291488,1302957,1313562,1322295,1332756,1338897,1348062,1355355,1364520,1385349,1411218,1424847,1441788,1457289,1472070,1487427,1513584,1540317,1556682,1577799,1599636,1621473,1647918,1657083,1675176,1695573,1711074,1727439,1747548,1762761,1782006,1789011,1810704,1834557,1859418,1867863,1885956,1905633,1919118,1938795,1944792,1971381,1994946,2020815,2043228]};
+const packs={};
+const me3=()=>VO.some(v=>v[0]===S.who)?S.who:'a';
+const PK={'':()=>[LINES,CUT],2:()=>[LINES2,CUT2],3:()=>[LINES3,CUT3],4:()=>[LINES4,CUT4],5:()=>[LINES5,CUT5]};
+function pack(v,k=''){const L=PK[k]()[0],C=PK[k]()[1][v];return packs[v+k]??=fetch(`voice-${v}${k}.mp3`).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>L.map((_,i)=>URL.createObjectURL(new Blob([b.slice(C[i],C[i+1])],{type:'audio/mpeg'})))).catch(e=>{delete packs[v+k];throw e})}
+const known=x=>LINES.includes(x)||LINES2.includes(x)||LINES3.includes(x)||LINES4.includes(x)||LINES5.includes(x);
+const clip=async x=>{const k=LINES.includes(x)?'':LINES2.includes(x)?'2':LINES3.includes(x)?'3':LINES4.includes(x)?'4':'5';return(await pack(me3(),k))[PK[k]()[0].indexOf(x)]};
+function hush(){turn++;au.onended=au.onerror=null;au.pause();try{speechSynthesis.cancel()}catch(e){}}
+function robot(t,next){try{const u=new SpeechSynthesisUtterance(t);u.lang='zh-TW';u.rate=.9;u.onend=next;speechSynthesis.speak(u)}catch(e){}}
+function say(t){
+  hush();if(!S.voice)return;
+  const me=turn,q=t.replace(/[「」]/g,'').match(/[^。！？]+[。！？]/g)||[];
+  const go=async()=>{if(me!==turn||!q.length)return;const x=q.shift();if(!known(x))return robot(x,go);
+    au.onended=go;au.onerror=()=>{au.onerror=null;if(me===turn)robot(x,go)};let u;try{u=await clip(x)}catch(e){if(me===turn)robot(x,go);return}if(me!==turn)return;au.src=u;au.play().catch(()=>{})};
+  go();
+}
+/* iPhone 要先在手指點擊時播過一次，之後才能自動播放 */
+document.addEventListener('click',()=>{if(open)return;open=true;au.src='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';au.play().catch(()=>{open=false})},true);
+function ask(t,speak=true){$('ask').textContent=t;if(speak)say(t)}
+
+/* ---------- 圖 ---------- */
+const svg=(vb,s,x='')=>`<svg viewBox="${vb}" aria-hidden="true" ${x}>${s}</svg>`;
+const star='<path d="M20 3l5 11 12 1.500-9 8 2.500 12L20 29.500 9.500 35.500 12 23.500l-9-8L15 14z" fill="#ffc845" stroke="#ffc845" stroke-width="3" stroke-linejoin="round"/>';
+const eyes=(y=54,d=14)=>`<circle cx="${50-d}" cy="${y}" r="4.500" fill="${INK}"/><circle cx="${50+d}" cy="${y}" r="4.500" fill="${INK}"/><circle cx="${48.5-d}" cy="${y-1.500}" r="1.500" fill="#fff"/><circle cx="${48.5+d}" cy="${y-1.500}" r="1.500" fill="#fff"/>`;
+const smile=(y=70)=>`<path d="M43 ${y}q3.500 5 7 0q3.500 5 7 0" fill="none" stroke="${INK}" stroke-width="2.500" stroke-linecap="round"/>`;
+const blush='<g fill="#ff7d6e" opacity=".55"><ellipse cx="25" cy="66" rx="6" ry="4"/><ellipse cx="75" cy="66" rx="6" ry="4"/></g>';
+const face=c=>`<ellipse cx="50" cy="60" rx="37" ry="32" fill="${c}"/><path d="M87 60A37 32 0 0 1 24 83.500 A44 36 0 0 0 87 60Z" fill="${INK}" opacity=".13"/>`;
+const ear2=(d,c,d2,c2)=>[1,-1].map(s=>`<g transform="translate(50 0) scale(${s} 1)"><path d="${d}" fill="${c}"/><path d="${d2}" fill="${c2}"/></g>`).join('');
+const roundEar=(c,c2)=>[24,76].map(x=>`<circle cx="${x}" cy="32" r="14" fill="${c}"/><circle cx="${x}" cy="33" r="7" fill="${c2}"/>`).join('');
+const pt='M10 34L31 6Q38 24 36 48Z',pt2='M19 34L29 17Q32 28 31 40Z';
+const nose=(y,c=INK)=>`<ellipse cx="50" cy="${y}" rx="5" ry="3.800" fill="${c}"/>`;
+const A={
+ fox:ear2(pt,'#f0762b',pt2,INK)+face('#f58a3c')+`<path d="M14 66Q32 58 50 72Q68 58 86 66Q80 92 50 92Q20 92 14 66Z" fill="#fff6e0"/>`+eyes(56,16)+nose(71)+smile(78),
+ bear:roundEar('#9a6240','#e0ab7f')+face('#ad7048')+`<ellipse cx="50" cy="73" rx="16" ry="13" fill="#f0cda4"/>`+eyes()+nose(68)+smile(75),
+ rabbit:ear2('M6 40Q4 0 16 0Q28 2 24 42Z','#f4eef6','M11 36Q10 9 16 9Q22 11 19 36Z','#ffa9a4')+face('#fffafd')+blush+eyes()+nose(66,'#ff7d6e')+smile(72),
+ pig:ear2('M14 34L36 14Q42 32 34 46Z','#f78fa0','M20 34L33 22Q36 32 32 40Z','#e56d84')+face('#ffabb7')+eyes(53,17)+`<ellipse cx="50" cy="68" rx="14" ry="10" fill="#f78fa0"/><g fill="${INK}"><ellipse cx="45" cy="68" rx="2.500" ry="4"/><ellipse cx="55" cy="68" rx="2.500" ry="4"/></g><path d="M44 82q6 4 12 0" stroke="${INK}" stroke-width="2.500" fill="none" stroke-linecap="round"/>`,
+ frog:[29,71].map(x=>`<circle cx="${x}" cy="33" r="16" fill="#58b947"/><circle cx="${x}" cy="32" r="10" fill="#fff"/><circle cx="${x}" cy="33" r="5.500" fill="${INK}"/>`).join('')+face('#6fcf56')+blush+`<path d="M30 66Q50 84 70 66" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+ panda:roundEar(INK,'#574c86')+face('#fff')+`<ellipse cx="35" cy="56" rx="10" ry="12" fill="${INK}" transform="rotate(24 35 56)"/><ellipse cx="65" cy="56" rx="10" ry="12" fill="${INK}" transform="rotate(-24 65 56)"/><circle cx="37" cy="54" r="4" fill="#fff"/><circle cx="63" cy="54" r="4" fill="#fff"/>`+nose(70)+smile(76),
+ cat:ear2(pt,'#6d7fa8',pt2,'#ffa9a4')+face('#8195c0')+`<path d="M44 29h4v13h-4zM52 29h4v13h-4z" fill="#5a6b94"/>`+eyes(56,16)+nose(66,'#ff7d6e')+smile(72)+`<path d="M8 64l16 3M8 76l16-3M92 64l-16 3M92 76l-16-3" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`,
+ chick:`<path d="M50 32Q38 14 46 10Q50 14 51 20Q56 8 63 14Q62 26 50 32Z" fill="#f5a623"/>`+face('#ffdc4e')+blush+eyes(56,16)+`<path d="M40 66L50 60L60 66L50 76Z" fill="#f0762b"/>`,
+ penguin:face('#3b4a78')+`<path d="M50 40Q62 28 74 42Q84 62 70 80Q50 96 30 80Q16 62 26 42Q38 28 50 40Z" fill="#fff"/>`+blush+eyes(56,13)+`<path d="M40 65L50 60L60 65L50 74Z" fill="#f5a623"/><path d="M50 30Q42 16 48 12Q52 16 53 22Q58 14 62 18Q60 26 50 30Z" fill="#3b4a78"/>`,
+ lion:range(12).map(i=>`<circle cx="50" cy="20" r="13" fill="${i%2?'#c9681f':'#de7f2c'}" transform="rotate(${i*30} 50 56)"/>`).join('')+`<ellipse cx="50" cy="58" rx="31" ry="29" fill="#ffc861"/>`+eyes(54,13)+`<ellipse cx="50" cy="71" rx="13" ry="10" fill="#fff0cf"/>`+nose(66)+smile(73),
+ koala:[18,82].map(x=>`<circle cx="${x}" cy="40" r="18" fill="#93a0b5"/><circle cx="${x}" cy="41" r="10" fill="#ffc9cf"/>`).join('')+face('#a9b5c8')+eyes(56,18)+`<ellipse cx="50" cy="65" rx="8" ry="12" fill="${INK}"/><path d="M43 82q7 5 14 0" stroke="${INK}" stroke-width="2.500" fill="none" stroke-linecap="round"/>`,
+ monkey:[13,87].map(x=>`<circle cx="${x}" cy="56" r="13" fill="#8a5636"/><circle cx="${x}" cy="56" r="7" fill="#f0cda4"/>`).join('')+face('#9a6240')+`<path d="M50 44Q62 32 74 46Q80 60 70 66Q80 86 50 88Q20 86 30 66Q20 60 26 46Q38 32 50 44Z" fill="#f0cda4"/>`+eyes(54,12)+nose(66,'#8a5636')+`<path d="M38 74Q50 84 62 74" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`
+};
+const NM={penguin:'小企鵝',lion:'小獅子',koala:'無尾熊',monkey:'小猴子',fox:'小狐狸',rabbit:'小兔子',bear:'小熊',frog:'小青蛙',pig:'小豬',panda:'小熊貓',cat:'小貓',chick:'小雞'};
+const FR=[['fox',0],['rabbit',2],['bear',5],['frog',9],['pig',14],['panda',20],['cat',27],['chick',35],['penguin',45],['lion',57],['koala',70],['monkey',85]];
+const animal=(n,x='')=>svg('0 0 100 100',A[n],x);
+const put=(s,x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})">${s}</g>`;
+
+const arrow=d=>svg('0 0 40 40',`<path d="M20 5L35 21H26V35H14V21H5Z" fill="var(--a,${INK})" stroke="var(--a,${INK})" stroke-width="3" stroke-linejoin="round" transform="rotate(${d*90} 20 20)"/>`);
+const tree='<ellipse cx="54" cy="86" rx="34" ry="8" fill="#2a2148" opacity=".18"/><path d="M44 62h13l3 24H41z" fill="#8a5636"/><circle cx="50" cy="40" r="30" fill="#2f9a56"/><circle cx="30" cy="54" r="16" fill="#2f9a56"/><circle cx="70" cy="54" r="16" fill="#238048"/><circle cx="41" cy="31" r="13" fill="#57bd6c"/>';
+const house='<ellipse cx="52" cy="90" rx="40" ry="7" fill="#2a2148" opacity=".18"/><path d="M20 46h60v42H20z" fill="#fff6e0"/><path d="M60 46h20v42H60z" fill="#ecd6a8"/><path d="M8 50L50 10L92 50Z" fill="#e8432e" stroke="#e8432e" stroke-width="5" stroke-linejoin="round"/><path d="M40 88V68a11 11 0 0 1 22 0v20z" fill="#8a5636"/><circle cx="57" cy="74" r="2" fill="#ffc845"/>';
+const berry='<path d="M50 84Q18 62 24 42Q34 30 50 38Q66 30 76 42Q82 62 50 84Z" fill="#e8432e"/><path d="M50 40L32 30L46 28L50 16L55 28L69 30Z" fill="#2f9a56"/><g fill="#ffe08a"><circle cx="38" cy="50" r="2.500"/><circle cx="52" cy="54" r="2.500"/><circle cx="64" cy="49" r="2.500"/><circle cx="45" cy="66" r="2.500"/><circle cx="58" cy="67" r="2.500"/></g>';
+/* 火車貨物：以 0,0 為中心，半徑約 20 */
+const I={
+ apple:'<path d="M0-9Q-17-17-18 1Q-15 20 0 16Q15 20 18 1Q17-17 0-9Z" fill="#e8432e"/><path d="M0-8Q0-16 5-19" stroke="#8a5636" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M3-12Q8-21 16-17Q12-9 3-12Z" fill="#2f9a56"/><ellipse cx="-9" cy="-2" rx="3" ry="5" fill="#fff" opacity=".5"/>',
+ banana:'<path d="M-15-13Q-15 13 14 10Q19 9 17 5Q-3 5-8-15Q-13-20-15-13Z" fill="#ffc845"/><path d="M-13-6Q-9 12 14 10Q19 9 17 5Q-4 10-13-6Z" fill="#eda52a"/><circle cx="-12" cy="-15" r="3" fill="#8a5636"/>',
+ mush:'<path d="M-7 0H7L9 17H-9Z" fill="#ffe9c4"/><path d="M-19 3Q-17-17 0-17Q17-17 19 3Q0 8-19 3Z" fill="#8f5bd0"/><g fill="#fff"><circle cx="-8" cy="-5" r="3.500"/><circle cx="4" cy="-10" r="3"/><circle cx="10" cy="-2" r="3"/></g>',
+ flower:range(5).map(i=>`<circle cx="0" cy="-11" r="8" fill="#ff8fb0" transform="rotate(${i*72})"/>`).join('')+'<circle r="7" fill="#ffc845"/>',
+ fish:'<path d="M8 0L20-11V11Z" fill="#1c86c9"/><ellipse cx="-3" rx="16" ry="11" fill="#35a9e6"/><circle cx="-11" cy="-2" r="2.500" fill="#2a2148"/><path d="M-3-7Q3 0-3 7" stroke="#1c86c9" stroke-width="2.500" fill="none"/>',
+ leaf:'<path d="M-15 15Q-20-14 16-16Q18 16-15 15Z" fill="#3fae5d"/><path d="M-17 17L8-8" stroke="#1f7a3f" stroke-width="3" stroke-linecap="round"/>'
+};
+/* 點點數字板，中心 0,0，寬 w */
+const DOT={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};
+const crate=(n,c='#ffc845',d='#e09a1e')=>`<rect x="-22" y="-22" width="44" height="44" rx="9" fill="${d}"/><rect x="-22" y="-22" width="44" height="39" rx="9" fill="${c}"/><g fill="${INK}">${DOT[n].map(([x,y])=>`<circle cx="${x*11}" cy="${y*11-2.500}" r="4.200"/>`).join('')}</g>`;
+const many=n=>range(n).map(i=>{const top=n>5?Math.ceil(n/2):n,r=i>=top?1:0,k=r?n-top:top,c=r?i-top:i;return`<circle cx="${(c-(k-1)/2)*15}" cy="${n>5?(r?8:-8):0}" r="5.500" fill="${INK}"/>`}).join('');
+/* 怪獸 */
+const MC=[{n:'紅色',c:'#ff6a5c',d:'#d9443a',b:'M50 26C82 26 92 48 90 68C88 92 74 100 50 100C26 100 12 92 10 68C8 48 18 26 50 26Z'},
+ {n:'黃色',c:'#ffcb47',d:'#e09a1e',b:'M50 24C62 24 70 46 82 74C92 96 80 100 50 100C20 100 8 96 18 74C30 46 38 24 50 24Z'},
+ {n:'藍色',c:'#4cc3ea',d:'#2590bd',b:'M34 26H66Q82 26 82 42V86Q82 100 68 100H32Q18 100 18 86V42Q18 26 34 26Z'}];
+const hat='<path d="M50 0L67 33Q50 40 33 33Z" fill="#fff6e0"/><path d="M42 16L59 17L63 25L38 24Z" fill="#e8432e"/><circle cx="50" cy="3" r="5" fill="#e8432e"/>';
+const mEye=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x+r*.1}" cy="${y+r*.1}" r="${r*.52}" fill="${INK}"/><circle cx="${x-r*.15}" cy="${y-r*.2}" r="${r*.18}" fill="#fff"/>`;
+const mEyes=(n,y=55)=>n===1?mEye(50,y,14):n===2?mEye(37,y,10)+mEye(63,y,10):mEye(32,y+2,8)+mEye(50,y-5,8)+mEye(68,y+2,8);
+const mouth=t=>t?`<path d="M34 75H66Q64 92 50 92Q36 92 34 75Z" fill="${INK}"/><path d="M38 75l5 8 5-8zM52 75l5 8 5-8z" fill="#fff"/>`:`<path d="M38 77Q50 88 62 77" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+let uid=0;
+const monster=m=>{const c=MC[m.c],id='mc'+uid++;return`<clipPath id="${id}"><path d="${c.b}"/></clipPath><ellipse cx="50" cy="105" rx="38" ry="5" fill="#1a1433" opacity=".4"/><path d="M28 92v14M72 92v14" stroke="${c.d}" stroke-width="11" stroke-linecap="round"/><path d="${c.b}" fill="${c.c}"/><path d="M100 40V110H0V88Q74 104 100 40Z" fill="${c.d}" opacity=".6" clip-path="url(#${id})"/>${mEyes(m.e)}${mouth(m.t)}${m.h?hat:''}`};
+const cookie='<circle r="20" fill="#d99a55"/><path d="M20 0A20 20 0 0 1-16 12A24 24 0 0 0 20 0Z" fill="#b87738"/><g fill="#5c3a26"><circle cx="-8" cy="-7" r="3.500"/><circle cx="6" cy="-9" r="3"/><circle cx="2" cy="4" r="3.500"/><circle cx="-9" cy="6" r="2.500"/></g>';
+/* 蝴蝶 */
+const SP=[[62,82],[108,66],[151,100],[70,130],[114,118],[158,146],[98,192],[143,196],[104,240],[147,243]];
+const PC=[['#ffc845','黃色','M0-9L2.600-3 9-2.500 4 2 5.600 8.500 0 5-5.600 8.500-4 2-9-2.500-2.600-3Z','#c07a00'],['#46d3d6','藍色','M0-8A8 8 0 1 0 .1-8ZM0-3A3 3 0 1 1-.1-3Z','#0f7d85'],['#ff8fb0','粉紅色','M0 8Q-11 0-7-5Q-3-8 0-3Q3-8 7-5Q11 0 0 8Z','#c92f5f'],['#fff6e0','白色','M-7-7H7V7H-7Z','#a58c5a']];
+const blob=(c,r=20)=>`<circle r="${r}" fill="${PC[c][0]}"/><path d="${PC[c][2]}" fill="${PC[c][3]}" fill-rule="evenodd" transform="scale(${r/20})"/>`;
+const wing='<path d="M196 150C180 30 60 0 28 58C4 104 40 172 118 160C50 170 50 262 104 278C160 292 192 220 196 170Z" fill="#3d3573" stroke="#2a2148" stroke-width="7" stroke-linejoin="round"/><path d="M150 40C110 12 56 22 38 60C32 74 32 88 36 98C44 58 90 34 150 40Z" fill="#574c96"/>';
+const fly=(L,Rr,cls=()=>'')=>[0,1].map(s=>`<g ${s?'transform="translate(400 0) scale(-1 1)"':''}>${wing}</g>`).join('')+
+ [0,1].map(s=>SP.map((p,i)=>{const v=(s?Rr:L)[i],x=s?400-p[0]:p[0];return`<g transform="translate(${x} ${p[1]})"><g class="spot ${cls(s,i)}" data-s="${s}" data-i="${i}" role="button" tabindex="0" aria-label="${s?'右邊':'左邊'}第${i+1}格${v>=0?PC[v][1]:'空白'}"><circle class="hit" r="23" fill="transparent"/>${v>=0?blob(v,20):'<circle r="17" fill="#2a2148" stroke="#8d82c4" stroke-width="2.500" stroke-dasharray="5 5"/>'}</g></g>`}).join('')).join('')+
+ `<path d="M194 92Q180 40 158 26M206 92Q220 40 242 26" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="157" cy="25" r="7" fill="#ffc845"/><circle cx="243" cy="25" r="7" fill="#ffc845"/><rect x="185" y="110" width="30" height="150" rx="15" fill="#ffc845"/><path d="M185 150h30v14h-30zM185 182h30v14h-30zM185 214h30v14h-30z" fill="#e09a1e"/><circle cx="200" cy="104" r="22" fill="#ffc845"/><circle cx="192" cy="102" r="3.500" fill="${INK}"/><circle cx="208" cy="102" r="3.500" fill="${INK}"/><path d="M194 111q6 6 12 0" stroke="${INK}" stroke-width="2.500" fill="none" stroke-linecap="round"/>`;
+/* 火車 */
+const engine='<path d="M4 62L-4 76H12Z" fill="#574c86"/><rect x="4" y="34" width="34" height="36" rx="6" fill="#e8432e"/><rect x="30" y="12" width="26" height="58" rx="6" fill="#c2301f"/><rect x="35" y="20" width="16" height="17" rx="4" fill="#c4eff0"/><path d="M10 34V16H7V10H23V16H20V34Z" fill="#2a2148"/><path d="M4 56h52v6H4z" fill="#ffc845"/><circle cx="16" cy="73" r="8" fill="#2a2148"/><circle cx="16" cy="73" r="3" fill="#ffc845"/><circle cx="43" cy="73" r="8" fill="#2a2148"/><circle cx="43" cy="73" r="3" fill="#ffc845"/>';
+const CAR=[['#2fa98c','#1f8069'],['#3f8fd6','#2b6ca8']];
+const car=(i,s,cls='')=>`<g class="${cls}"><path d="M-3 62h8v5h-8z" fill="#2a2148"/><rect x="3" y="44" width="43" height="26" rx="5" fill="${CAR[i%2][1]}"/><rect x="3" y="44" width="43" height="18" rx="5" fill="${CAR[i%2][0]}"/><circle cx="14" cy="73" r="6.500" fill="#2a2148"/><circle cx="35" cy="73" r="6.500" fill="#2a2148"/><g transform="translate(24.500 25)">${s}</g></g>`;
+const cargo=v=>typeof v==='number'?G.train.big?`<rect x="-21" y="-20" width="42" height="40" rx="9" fill="#fff6e0"/>${num(v,0,2,26)}`:`<g transform="scale(.9)">${crate(v,'#fff6e0','#d9c08a')}</g>`:I[v];
+
+/* ---------- 共用流程 ---------- */
+let homeY=0,tok=0,cur=null,mode='solo',miss=0,busy=false,began=Date.now(),rested=false;
+const wait=ms=>new Promise(r=>{const t=tok;setTimeout(()=>{if(t===tok)r()},ms)});
+const lv=()=>S.lv[cur]||0, stage=$('stage'), tray=$('tray');
+const again=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c)};
+const nextFriend=()=>FR.find(f=>f[1]>S.stars);
+async function win(line,said=line,title){
+  busy=true;yay();const g=cur,duo=mode==='duo';
+  await wait(1300);
+  S.stars++;if(!duo&&miss<3)S.lv[g]=(S.lv[g]||0)+1;save();
+  const fresh=FR.find(f=>f[1]===S.stars),nf=nextFriend();
+  const head=fresh?`哇，${NM[fresh[0]]}來了！`:title?title:miss>1?'你一直試，成功了！':pick(['你想得好仔細！','哇，你發現了！','好聰明的方法！','做到了！']);
+  let foot=nf?`再 ${nf[1]-S.stars} 顆星，${NM[nf[0]]}就會來`:'森林裡的朋友都到齊了';
+  if(!rested&&Date.now()-began>12e5){rested=true;foot='玩了 20 分鐘囉，站起來看看遠遠的地方吧'}
+  const pr=FR.filter(f=>f[1]<=S.stars).pop()[1],need=nf?nf[1]-pr:0,got=S.stars-pr;
+  $('win').innerHTML=(range(22).map(i=>`<i class="bit" style="left:${R(100)}%;background:${['#ffc845','#ff7d6e','#46d3d6','#fff6e0'][i%4]};animation-delay:-${Math.random()*2.6}s"></i>`).join(''))+
+   `<div class="card">${animal(fresh?fresh[0]:pick(FR.filter(f=>f[1]<=S.stars))[0],'class="who"')}<h2 id="wT">${head}</h2><p>${line||''}</p>
+   <div class="dots">${need>8?`<div class="meter"><i style="width:${got/need*100}%"></i></div>`:range(need).map(i=>svg('0 0 40 40',i<got?star:star.replaceAll('#ffc845','#e6d3a3'))).join('')}</div><p>${foot}</p>
+   <div class="row"><button class="big" id="wN">再玩一題</button><button class="big soft" id="wH">回森林</button></div></div>`;
+  $('win').hidden=false;say(head+(said||''));
+  $('wN').onclick=()=>{tap();begin()};$('wH').onclick=()=>{tap();location.hash='home'};$('wN').focus({preventScroll:true});
+}
+function begin(){
+  tok++;busy=false;miss=0;$('win').hidden=true;
+  stage.onclick=stage.onkeydown=stage.onpointerdown=stage.onpointermove=stage.onpointerup=stage.onpointercancel=null;stage.style.touchAction='';
+  $('ttl').innerHTML=G[cur].name+`<small>第 ${lv()+1} 關</small>`;
+  $('mSolo').setAttribute('aria-pressed',mode==='solo');$('mDuo').setAttribute('aria-pressed',mode==='duo');
+  $('bHint').style.visibility=mode==='duo'&&cur==='who'?'hidden':'';
+  G[cur].start();
+}
+function route(){
+  const h=location.hash.slice(1),g=G[h];if(g&&!cur)homeY=scrollY;tok++;$('win').hidden=true;
+  hush();
+  $('home').hidden=!!g;$('play').hidden=!g;
+  if(!g){cur=null;home();return}
+  cur=h;mode='solo';$('play').style.setProperty('--c',g.bg);$('play').style.setProperty('--t',g.dark?'#fff':INK);$('ttl').style.color=g.dark?'#fff':'';
+  $('modes').hidden=!g.duo;begin();
+}
+
+/* ---------- 遊戲 ---------- */
+const DX=[0,1,0,-1],DY=[-1,0,1,0];
+const G={};
+
+/* 1 狐狸回家：排順序 */
+G.fox={name:'狐狸回家',skill:'排順序',bg:'#8fd05c',
+ tip:'把步驟排好再出發，就是寫程式的第一步。可以問：「你覺得牠會停在哪裡？」',
+ path(a,b){const {n,trees}=this,from={[a]:-1},q=[a];while(q.length){const c=q.shift();if(c===b){const p=[];for(let k=b;k!==a;k=from[k][0])p.unshift(from[k][1]);return p}
+   for(const d of mix([0,1,2,3])){const m=this.go(c,d);if(m>=0&&!(m in from)){from[m]=[c,d];q.push(m)}}}return null},
+ go(c,d){const n=this.n,x=c%n+DX[d],y=(c/n|0)+DY[d];return x<0||y<0||x>=n||y>=n||this.trees.has(y*n+x)?-1:y*n+x},
+ start(){
+  const l=lv(),[n,t,a,b,be]=l<2?[4,2,2,3,0]:l<5?[4,4,3,5,0]:l<8?[5,7,5,7,0]:l<12?[5,6,5,7,1]:l<16?[6,11,7,9,1]:[6,13,9,11,1];
+  this.n=n;
+  do{const c=mix(range(n*n));this.home=c[0];this.at0=c[1];this.berry=be?c[2]:-1;this.trees=new Set(c.slice(3,3+t));this.best=this.solve()}while(!this.best||this.best.length<a||this.best.length>b);
+  this.q=[];this.max=this.best.length>7?this.best.length+1:Math.min(8,Math.max(5,this.best.length+2));this.draw();
+  ask(be?'幫小狐狸先拿草莓，再走回家！':'按箭頭排出路，再按出發，帶小狐狸回家！');
+ },
+ solve(){if(this.berry<0)return this.path(this.at0,this.home);const p=this.path(this.at0,this.berry),r=this.path(this.berry,this.home);return p&&r&&[...p,...r]},
+ xy(c){return[c%this.n*100,(c/this.n|0)*100]},
+ draw(){
+  const n=this.n,at=(s,c,k=.9)=>{const[x,y]=this.xy(c);return put(s,x+50-50*k,y+50-50*k,k)};
+  stage.innerHTML=svg(`-28 -20 ${n*100+56} ${n*100+44}`,`<rect x="-14" y="-6" width="${n*100+28}" height="${n*100+28}" rx="38" fill="#4f9a34"/><rect x="-14" y="-14" width="${n*100+28}" height="${n*100+22}" rx="38" fill="#fff6e0"/>`+
+   range(n*n).map(c=>{const[x,y]=this.xy(c);return`<rect x="${x+3}" y="${y+3}" width="94" height="94" rx="20" fill="${(c%n+(c/n|0))%2?'#b9e486':'#a6d972'}"/>`}).join('')+`<g id="feet"></g>`+
+   at(house,this.home,.94)+(this.berry>=0?`<g id="berry">${at(berry,this.berry,.7)}</g>`:'')+[...this.trees].map(c=>at(tree,c,.98)).join('')+
+   `<g class="mover" id="fx"><g id="fxi">${put(A.fox,5,2,.9)}</g></g>`);
+  this.move(this.at0);
+  tray.innerHTML=`<div class="row slots ${this.max>8?'two':''}" id="slots"></div><div class="row" style="flex-wrap:nowrap">${[3,0,2,1].map(d=>`<button class="key" data-d="${d}" aria-label="${'上右下左'[d]}">${arrow(d)}</button>`).join('')}<button class="big" id="go" style="padding:0 14px;height:66px;white-space:nowrap">出發</button></div>`;
+  tray.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(busy||this.q.length>=this.max)return;tap();this.q.push(+b.dataset.d);this.slots()});
+  $('go').onclick=()=>this.run();this.slots();
+ },
+ move(c){const[x,y]=this.xy(c);$('fx').style.transform=`translate(${x}px,${y}px)`},
+ slots(){
+  $('slots').innerHTML=range(this.max).map(i=>i<this.q.length?`<button class="slot on" data-i="${i}" aria-label="拿掉第${i+1}步">${arrow(this.q[i])}</button>`:'<span class="slot"></span>').join('');
+  $('slots').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(busy)return;tap();this.q.splice(+b.dataset.i,1);this.slots()});
+  $('go').disabled=!this.q.length;
+ },
+ async run(){
+  if(busy||!this.q.length)return;busy=true;let c=this.at0,got=this.berry<0;const el=$('slots').children;
+  for(let i=0;i<this.q.length;i++){
+   el[i].classList.add('now');const m=this.go(c,this.q[i]);
+   if(m<0){el[i].classList.replace('now','bad');again($('fxi'),'shake');oops();return this.back('哎呀，這一步走不過去。點一下紅色箭頭就能拿掉。')}
+   c=m;this.move(c);tone([400+i*40]);await wait(480);el[i].classList.remove('now');
+   if(c===this.berry&&!got){got=true;$('berry').style.opacity=0;good()}
+   if(c===this.home&&got){again($('fxi'),'pop');return win(`你排了 ${i+1} 步，小狐狸到家了。`)}
+  }
+  oops();this.back(c===this.home?'先拿草莓才能回家喔！':'還沒走到，再加幾步看看！');
+ },
+ async back(t){miss++;ask(t);await wait(1100);this.move(this.at0);if($('berry'))$('berry').style.opacity=1;await wait(450);busy=false;if(miss===3)this.hint()},
+ hint(){if(busy)return;let c=this.at0;$('feet').innerHTML=this.best.map(d=>{c=this.go(c,d);const[x,y]=this.xy(c);return`<circle cx="${x+50}" cy="${y+50}" r="17" fill="#fff" opacity=".9"/><path d="M50 40L60 52H40Z" fill="${INK}" transform="translate(${x} ${y+4}) rotate(${d*90} 50 46)"/>`}).join('');ask('跟著白色腳印走走看！')}
+};
+
+/* 2 規律小火車 */
+G.train={name:'規律小火車',skill:'找規律',bg:'#ffd566',
+ tip:'找出一直重複的那一組。可以一起大聲唸：「蘋果、香蕉、蘋果、香蕉……」',
+ start(){
+  const l=lv(),n=7;let seq,pool;this.num=l>=8&&l%2===0;
+  this.big=l>=10&&l%2===0;
+  if(this.big){const q=pick(l<14?[[1,3,5,7,9,11],[2,4,6,8,10,12],[12,10,8,6,4,2],[3,6,9,12,15,18],[5,10,15,20,25,30]]:[[1,2,4,5,7,8],[1,2,4,8,16,32],[1,9,2,8,3,7],[20,17,14,11,8,5],[1,2,3,5,8,13],[1,3,6,10,15,21]]);seq=q;pool=[];this.unit=0}
+  else if(this.num){const s=pick([1,1,-1]),r=s>0?1:6;seq=range(6).map(i=>r+i*s);pool=[1,2,3,4,5,6];this.unit=0}
+  else{const u=l<2?['01']:l<5?['001','011','01']:l<8?['012','0012','001']:['012','0112','0120','0012'],p=pick(u),k=mix(Object.keys(I));seq=range(n).map(i=>k[+p[i%p.length]]);pool=k;this.unit=p.length}
+  this.seq=seq;this.gap=l>=5?R(3)+seq.length-3:seq.length-1;if(this.big)pool=range(40).filter(x=>x&&Math.abs(x-seq[this.gap])<4);
+  const a=seq[this.gap],used=[...new Set(seq)].filter(x=>x!==a);
+  this.opts=mix([a,...(this.big?mix(pool.filter(x=>x!==a)):this.num?mix(used):[...used,...pool.filter(x=>!seq.includes(x))])].slice(0,l<2?2:l<5?3:4));
+  this.draw();ask(this.big?'想想數字怎麼變，空空的車廂是多少？':this.num?'數數看點點，空空的車廂要放哪一個？':'看看火車的排列，空空的車廂要放什麼？');
+ },
+ draw(fill,hint){
+  const s=this.seq,W=56+s.length*49,x0=(400-W)/2;
+  stage.innerHTML=svg('-8 0 416 300',`<circle cx="352" cy="24" r="34" fill="#fff6e0"/><path d="M-2000 120Q-900 20-300 116Q-60 60 90 112Q230 50 400 112Q560 60 800 116Q1300 30 2400 120V400H-2000Z" fill="#f2b233"/><rect x="-2000" y="192" width="4400" height="2000" fill="#8fd05c"/>${put(tree,16,28,.8)}${put(tree,296,30,.72)}${put(house,196,14,.8)}<rect x="-2000" y="222" width="4400" height="24" fill="#c99a5b"/>${range(60).map(i=>`<rect x="${-600+i*28}" y="226" width="13" height="16" fill="#8a5636"/>`).join('')}<rect x="-2000" y="222" width="4400" height="6" fill="#574c86"/>
+   <g id="tr">${put(engine,x0,144)}${s.map((v,i)=>`<g transform="translate(${x0+56+i*49} 144)">${car(i,i===this.gap&&!fill?`<g class="${hint?'':'glow'}"><rect x="-20" y="-20" width="40" height="40" rx="11" fill="#fff" stroke="#e8432e" stroke-width="3" stroke-dasharray="6 4"/><path d="M-5-5Q-4-11 1-11Q7-10 6-4Q5 0 0 2V5M0 11V11.100" stroke="#e8432e" stroke-width="4" fill="none" stroke-linecap="round"/></g>`:`<g class="${i===this.gap?'pop':''}">${cargo(v)}</g>`)}</g>`).join('')}
+   ${hint&&this.unit?range(Math.ceil(s.length/this.unit)).map(k=>{const a=k*this.unit,b=Math.min(s.length,a+this.unit);return`<rect x="${x0+57+a*49}" y="140" width="${(b-a)*49-2}" height="86" rx="14" fill="none" stroke="${k%2?'#e8432e':INK}" stroke-width="4"/>`}).join(''):''}</g>`);
+  if(fill)return;
+  tray.innerHTML=`<div class="row" style="gap:12px;flex-wrap:nowrap">${this.opts.map((v,i)=>`<button class="opt" data-i="${i}" aria-label="第${i+1}個選項">${svg('-28 -28 56 56',cargo(v))}</button>`).join('')}</div>`;
+  tray.querySelectorAll('.opt').forEach(b=>b.onclick=async()=>{
+   if(busy||b.classList.contains('no'))return;
+   if(this.opts[+b.dataset.i]===this.seq[this.gap]){busy=true;good();this.draw(true);await wait(600);$('tr').classList.add('leave');win('小火車裝好貨，出發囉！')}
+   else{miss++;oops();again(b,'shake');b.classList.add('no');if(miss===2)this.hint();else ask('不是這個，從第一節車廂開始唸唸看！')}});
+ },
+ hint(){if(busy)return;const no=[...tray.children[0].children].map(b=>b.classList.contains('no'));this.draw(false,true);no.forEach((v,i)=>v&&tray.children[0].children[i].classList.add('no'));ask(this.big?'看看每個數字，跟旁邊的差多少！':this.num?'一個一個數，點點每次都差一個喔！':'框框裡是同一組，會一直重複喔！')}
+};
+
+/* 3 翹翹板 */
+G.saw={name:'平平翹翹板',skill:'數量與加法',bg:'#6fd3c0',
+ tip:'點點加起來一樣多就會平。成功後可以問：「還有別的放法嗎？」',
+ start(){
+  const l=lv(),[lo,hi,k,cnt]=l<2?[3,4,2,3]:l<5?[4,7,2,4]:l<9?[6,9,2,4]:l<13?[7,10,3,5]:[11,15,4,6];let sol,rest,T;
+  do{sol=range(k).map(()=>1+R(5));T=sol.reduce((a,b)=>a+b);rest=range(cnt-k).map(()=>1+R(5))}while(T<lo||T>hi||[...sol,...rest].includes(T)||(l<2&&new Set([...sol,...rest]).size<3));
+  this.fixed=l>=7&&(l%2||l>12)?sol.pop():0;this.T=T;this.b=mix([...sol,...rest]);this.on=[];this.who=pick(['bear','pig','rabbit','frog']);
+  this.draw();ask('把箱子放到右邊，讓翹翹板變平平的！');
+ },
+ sum(){return this.fixed+this.on.reduce((a,i)=>a+this.b[i],0)},
+ draw(){
+  stage.innerHTML=svg('0 0 400 300',`<g fill="#fff" opacity=".7"><path d="M40 66a14 14 0 0 1 2-28 22 22 0 0 1 41-5 18 18 0 0 1 29 9 12 12 0 0 1 8 24z"/><path d="M286 44a10 10 0 0 1 2-20 16 16 0 0 1 30-4 13 13 0 0 1 21 7 9 9 0 0 1 5 17z"/></g><path d="M-2000 250Q-300 200 200 246Q700 190 2400 250V2000H-2000Z" fill="#2fa98c"/><rect x="-2000" y="272" width="4400" height="2000" fill="#23907a"/><path d="M200 214L236 282H164Z" fill="#e8432e" stroke="#e8432e" stroke-width="8" stroke-linejoin="round"/><path d="M200 214L236 282H206Z" fill="#b02c1b"/>
+   <g class="beam" id="beam"><rect x="14" y="208" width="372" height="16" rx="8" fill="#8a5636"/><rect x="14" y="208" width="372" height="9" rx="4.500" fill="#c98a55"/>${put(A[this.who],48,72,.94)}<rect x="44" y="158" width="102" height="50" rx="12" fill="#e09a1e"/><rect x="44" y="158" width="102" height="44" rx="12" fill="#fff6e0"/><g transform="translate(95 180)">${this.T>10?num(this.T,0,2,34):many(this.T)}</g><g id="load"></g></g><circle cx="200" cy="216" r="7" fill="#ffc845"/>`);
+  tray.innerHTML=`<div class="row" style="gap:10px;flex-wrap:nowrap">${this.b.map((n,i)=>`<button class="crate" data-i="${i}" aria-label="${n}點的箱子">${svg('-23 -23 46 46',crate(n))}</button>`).join('')}</div>`;
+  tray.querySelectorAll('.crate').forEach(b=>b.onclick=()=>{if(busy)return;tap();this.on.push(+b.dataset.i);this.up(true)});this.up();
+ },
+ up(add){
+  const L=[...(this.fixed?[-1]:[]),...this.on];
+  $('load').innerHTML=L.map((i,k)=>`<g transform="translate(${262+k%3*47} ${185-(k/3|0)*46})"><g data-i="${i}" ${i>=0?`role="button" tabindex="0" style="cursor:pointer" aria-label="拿下${this.b[i]}點的箱子"`:''} class="${add&&k===L.length-1?'pop':''}">${i<0?crate(this.fixed,'#ffa9a4','#d96a63'):crate(this.b[i])}</g></g>`).join('');
+  $('load').querySelectorAll('[role]').forEach(g=>{const f=()=>{if(busy)return;tap();this.on=this.on.filter(i=>i!==+g.dataset.i);this.up()};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter')f()}});
+  tray.querySelectorAll('.crate').forEach((b,i)=>{b.classList.remove('glow');b.classList.toggle('gone',this.on.includes(i))});
+  const d=this.sum()-this.T;$('beam').style.transform=`rotate(${Math.max(-11,Math.min(11,d*2.6))}deg)`;
+  if(!d){busy=true;good();win(`${this.fixed?this.fixed+' 加 ':''}${this.on.map(i=>this.b[i]).join(' 加 ')}，剛好是 ${this.T}。`,`加起來剛好是 ${this.T}。`)}
+  else if(add&&d>0){miss++;ask('右邊太重了！點一下上面的箱子可以拿下來。')}
+  else if(add)ask('左邊還比較重，再放一個看看！');
+ },
+ hint(){if(busy)return;const need=this.T-this.sum(),free=range(this.b.length).filter(i=>!this.on.includes(i));
+  for(let m=1;m<1<<free.length;m++){const p=free.filter((_,k)=>m>>k&1);if(p.reduce((a,i)=>a+this.b[i],0)===need){again(tray.querySelector(`[data-i="${p[0]}"]`),'glow');return ask('試試看會跳的那個箱子！')}}
+  /* 目前放的湊不出來：找出一個該拿下的 */
+  for(let m=1;m<1<<this.b.length;m++){const p=range(this.b.length).filter(i=>m>>i&1);if(this.fixed+p.reduce((a,i)=>a+this.b[i],0)===this.T){const x=this.on.find(i=>!p.includes(i));again($('load').querySelector(`[data-i="${x}"]`),'glow');return ask('先把會跳的箱子拿下來！')}}}
+};
+
+/* 4 誰吃了餅乾 */
+const CL=[...[0,1,2].map(c=>({f:m=>m.c===c,y:`是${MC[c].n}的`,n:`不是${MC[c].n}的`,q:`是${MC[c].n}嗎？`,ic:`<path d="${MC[c].b}" fill="${MC[c].c}" transform="translate(12 4) scale(.76)"/>`})),
+ ...[1,2,3].map(e=>({f:m=>m.e===e,y:`有${'一兩三'[e-1]}隻眼睛`,n:`沒有${'一兩三'[e-1]}隻眼睛`,q:`有${'一兩三'[e-1]}隻眼睛嗎？`,ic:`<rect x="10" y="26" width="80" height="48" rx="24" fill="#cfc8ea"/>${mEyes(e,52)}`})),
+ {f:m=>m.h,y:'有戴帽子',n:'沒有戴帽子',q:'有戴帽子嗎？',ic:`<g transform="translate(-10 26) scale(1.2)">${hat.replaceAll('#fff6e0','#ffc845')}</g>`},
+ {f:m=>m.t,y:'有尖尖的牙齒',n:'沒有尖牙齒',q:'有尖牙齒嗎？',ic:`<g transform="translate(-40 -100) scale(1.8)">${mouth(1)}</g>`}];
+G.who={name:'誰吃了餅乾',skill:'推理',bg:'#4b3f8f',dark:true,duo:true,
+ tip:'聽線索，把不可能的先排除。切到「跟爸媽玩」，換你心裡選一隻，讓孩子用問題猜出來。',
+ start(){
+  const l=lv(),duo=mode==='duo',N=duo?9:l<2?4:l<6?6:l<11?9:12,all=[];
+  for(const c of[0,1,2])for(const e of l<2&&!duo?[1,2]:[1,2,3])for(const h of[0,1])for(const t of l<4&&!duo?[0]:[0,1])all.push({c,e,h,t});
+  this.m=mix(all).slice(0,N);this.up=new Set(range(N));this.neg=l>=3;this.ans=R(N);this.used=[];
+  stage.innerHTML=`<div class="mons" style="--n:${N===4?2:N===12?4:3}">${this.m.map((m,i)=>`<button data-i="${i}" aria-label="${MC[m.c].n}怪獸，${m.e}隻眼睛${m.h?'，戴帽子':''}${m.t?'，尖牙齒':''}">${svg('0 -4 100 116',monster(m))}</button>`).join('')}</div>`;
+  this.el=[...stage.querySelectorAll('button')];this.el.forEach((b,i)=>b.onclick=()=>duo?this.flip(i):this.tapM(i));
+  if(duo)this.duoUI();else this.clue(true);
+ },
+ clue(first){
+  const mine=this.m[this.ans],left=[...this.up].map(i=>this.m[i]);
+  let c=CL.map(k=>({k,yes:!!k.f(mine)})).filter(o=>(o.yes||this.neg||(CL.indexOf(o.k)>5&&o.k.f!==CL[7].f))&&left.some(m=>!!k0(o,m)));
+  function k0(o,m){return !!o.k.f(m)!==o.yes}
+  if(!c.length)c=CL.map(k=>({k,yes:!!k.f(mine)})).filter(o=>left.some(m=>k0(o,m)));
+  const soft=c.filter(o=>left.filter(m=>!k0(o,m)).length>1);this.c=pick(soft.length?soft:c);
+  const t=this.c.yes?this.c.k.y:this.c.k.n;this.text=t;
+  tray.innerHTML=`<div class="clue pop">${svg('0 0 100 100',this.c.k.ic+(this.c.yes?'':'<g fill="none" stroke="#e8432e" stroke-width="8"><circle cx="50" cy="50" r="42"/><path d="M20 20L80 80"/></g>'))}<span>牠${t}</span></div>`;
+  ask(`${first?'誰偷吃餅乾？':'新線索！'}牠${t}。把不是的點掉！`);
+ },
+ ok(i){return !!this.c.k.f(this.m[i])===this.c.yes},
+ async tapM(i){
+  if(busy||!this.up.has(i))return;
+  if(this.ok(i)){miss++;oops();again(this.el[i],'shake');return ask(`這隻${this.text}，可能是牠，先留著！`)}
+  good();this.up.delete(i);this.el[i].classList.add('out');
+  if(this.up.size===1){busy=true;this.found(this.ans);return win('你用線索找到愛吃餅乾的怪獸了！')}
+  if([...this.up].every(j=>this.ok(j))){busy=true;await wait(700);busy=false;this.clue()}
+ },
+ found(i){const s=this.el[i].firstElementChild;s.insertAdjacentHTML('beforeend',put(cookie,76,84,.95));again(this.el[i],'pop')},
+ hint(){if(busy)return;const i=[...this.up].find(j=>!this.ok(j));again(this.el[i],'glow');ask(`看看會跳的這隻，牠${this.text}嗎？`)},
+ duoUI(){
+  ask('爸媽在心裡偷偷選一隻。小朋友問問題，把不是的點掉！');
+  tray.innerHTML=`<p class="note">不知道問什麼？點圖案聽問題</p><div class="row chips">${CL.map(k=>`<button data-q="${k.q}" aria-label="${k.q}">${svg("0 0 100 100",k.ic)}</button>`).join('')}</div><div class="row"><button class="big" id="sure" disabled>就是牠！</button></div>`;
+  tray.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>ask(b.dataset.q));
+  $('sure').onclick=()=>{if(busy||this.up.size!==1)return;busy=true;this.found([...this.up][0]);win('猜對了嗎？下一題換小朋友選，爸媽來猜！')};
+ },
+ flip(i){if(busy)return;tap();this.up.has(i)?this.up.delete(i):this.up.add(i);this.el[i].classList.toggle('out');$('sure').disabled=this.up.size!==1}
+};
+
+/* 5 蝴蝶照鏡子 */
+G.wing={name:'蝴蝶照鏡子',skill:'對稱與空間',bg:'#ff9486',duo:true,
+ tip:'兩邊翅膀像照鏡子。切到「跟爸媽玩」，一人畫左邊、一人照著畫右邊，再交換。',
+ start(){
+  const l=lv(),n=l<2?3:l<5?4:l<8?6:8,k=l<2?2:l<5?3:4;this.k=mode==='duo'?4:k;this.col=0;this.R=Array(10).fill(-1);this.L=Array(10).fill(-1);this.side=1;this.both=false;
+  if(mode==='duo')this.side=0;else{mix(range(10)).slice(0,n).forEach((p,i)=>this.L[p]=i<k?i:R(k));
+   if(l>=10){this.both=true;const F=mix(range(10)).slice(0,l<14?8:10);this.L.fill(-1);F.forEach((p,i)=>(i%2?this.L:this.R)[p]=i<4?i:R(4));this.fix=[this.L.map(v=>v>=0),this.R.map(v=>v>=0)]}}
+  this.draw();ask(this.both?'兩邊的翅膀都有缺，把它們補成一模一樣！':mode==='duo'?'爸媽先畫左邊的翅膀，畫好按「換你了」！':'選顏色，把右邊的翅膀畫得跟左邊像照鏡子！');
+ },
+ draw(cls,flap){
+  stage.innerHTML=svg('0 0 400 300',`<path d="M-2000 232Q-200 180 200 236Q600 180 2400 232V2000H-2000Z" fill="#f26a62"/>${[[-90,250],[20,286],[372,280],[480,246],[-190,290],[580,292]].map(([x,y])=>put(I.flower.replaceAll('#ff8fb0','#fff6e0'),x,y,.9)).join('')}<path d="M200 -400V700" stroke="#fff" stroke-width="3" stroke-dasharray="3 13" stroke-linecap="round" opacity=".8"/><g class="${flap?'flap':''}">${fly(this.L,this.R,cls)}</g>`);
+  stage.querySelectorAll('.spot').forEach(g=>{const f=()=>this.dab(+g.dataset.s,+g.dataset.i);g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+  tray.innerHTML=`<div class="row" style="gap:14px;align-items:center">${range(this.k).map(c=>`<button class="paint" data-c="${c}" aria-pressed="${c===this.col}" aria-label="${PC[c][1]}">${svg('-21 -21 42 42',blob(c).replace('/>','/><circle r="19.500" fill="none" stroke="#2a2148" stroke-opacity=".25"/>'))}</button>`).join('')}</div>`+(mode==='duo'&&!this.side?`<div class="row" style="margin-top:14px"><button class="big" id="turn" ${this.L.some(v=>v>=0)?'':'disabled'}>換你了</button></div>`:'');
+  tray.querySelectorAll('.paint').forEach(b=>b.onclick=()=>{tap();this.col=+b.dataset.c;tray.querySelectorAll('.paint').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  if($('turn'))$('turn').onclick=()=>{good();this.side=1;this.draw();ask('換小朋友！把右邊畫得跟左邊像照鏡子！')};
+ },
+ dab(s,i){
+  if(busy)return;
+  if(this.both){const a=s?this.R:this.L,o=s?this.L:this.R;if(this.fix[s][i])return;
+   if(o[i]<0){miss+=.5;oops();return ask('對面那一格是空的，這裡不用畫！')}
+   if(o[i]!==this.col){miss+=.5;oops();this.draw((q,j)=>j===i?'shake':'');return ask('要跟對面那一格一樣的顏色喔！')}
+   a[i]=this.col;tap();if(this.R.every((v,j)=>v===this.L[j])){busy=true;this.draw(undefined,true);good();return win('兩邊一模一樣，蝴蝶飛起來了！')}return this.draw((q,j)=>q===s&&j===i?'pop':'')}
+  if(s!==this.side){oops();return ask(this.side?'左邊已經畫好了，來畫右邊！':'先畫左邊的翅膀喔！')}
+  const a=s?this.R:this.L;a[i]=a[i]===this.col?-1:this.col;tap();
+  const cnt=x=>x.filter(v=>v>=0).length;
+  if(s&&this.R.every((v,j)=>v===this.L[j])){busy=true;this.draw(undefined,true);good();return win('兩邊一模一樣，蝴蝶飛起來了！')}
+  if(s&&a[i]>=0&&cnt(this.R)>=cnt(this.L)){miss++;this.draw((q,j)=>q&&this.R[j]>=0&&this.R[j]!==this.L[j]?'shake':'');return ask('快好了！會動的點點再看看，再點一下可以擦掉。')}
+  this.draw((q,j)=>q===s&&j===i?'pop':'');
+ },
+ hint(){if(busy)return;if(!this.side)return ask('點翅膀上的圓圈，畫你喜歡的樣子！');
+  const j=range(10).find(j=>this.R[j]!==this.L[j]);if(this.both){this.col=Math.max(this.L[j],this.R[j]);this.draw((q,i)=>i===j?'glow':'');return ask('看看會跳的兩個點點，它們要一樣！')}if(this.L[j]>=0)this.col=this.L[j];
+  this.draw((q,i)=>i===j?'glow':'');ask(this.L[j]<0?'這一格左邊是空的，點一下擦掉它！':'看看會跳的兩個點點，它們要一樣！');if(this.L[j]<0)this.col=this.R[j]}
+};
+
+</script>
+<script src="../offline.js"></script>
+<script src="lines2.js"></script>
+<script src="more.js"></script>
+<script src="lines3.js"></script>
+<script src="math.js"></script>
+<script src="lines4.js"></script>
+<script src="duo.js"></script>
+<script src="lines5.js"></script>
+<script src="thumb.js"></script>
+<script>
+/* ---------- 首頁 ---------- */
+const sp=(a)=>{const r=Array(10).fill(-1);a.forEach(([i,c])=>r[i]=c);return r};
+const ART={
+ fox:['0 0 230 170',put(tree,2,8,1.05)+put(house,142,30,.86)+`<path d="M52 150Q120 172 176 124" stroke="#fff6e0" stroke-width="11" stroke-dasharray="1 19" stroke-linecap="round" fill="none"/>`+put(A.fox,38,48,1.05)],
+ train:['0 0 230 120',`<rect x="0" y="99" width="230" height="7" rx="3" fill="#8a5636"/>`+put(engine,2,8,1.12)+['apple','banana'].map((v,i)=>put(car(i,I[v]),68+i*55,8,1.12)).join('')+put('<circle r="9" fill="#fff" opacity=".9"/><circle cx="16" cy="-9" r="7" fill="#fff" opacity=".7"/>',22,8)],
+ saw:['0 0 230 150',`<path d="M115 100L138 142H92Z" fill="#e8432e" stroke="#e8432e" stroke-width="6" stroke-linejoin="round"/><g transform="rotate(-7 115 100)"><rect x="6" y="94" width="218" height="13" rx="6" fill="#8a5636"/>${put(A.bear,8,10,.9)}${put(crate(3),160,71,1)}${put(crate(2),205,71,.95)}</g>`],
+ who:['0 0 240 130',put(monster({c:1,e:3,h:0,t:0}),0,14,.95)+put(monster({c:2,e:2,h:0,t:1}),150,14,.95)+put(monster({c:0,e:1,h:1,t:0}),70,2,1.12)+put(cookie,170,100,.8)],
+ wing:['10 5 380 285',fly(sp([[0,0],[1,1],[4,2],[6,1],[8,0]]),sp([[0,0],[1,1],[4,2],[6,1],[8,0]])).replace(/role="button" tabindex="0" aria-label="[^"]*"/g,'')]
+};
+const AREA=[['步步想一想','想步驟','#8fd05c','fox'],['找找看規律','找規律','#ffd566','train'],['數一數算一算','數量','#6fd3c0','saw'],['動動小腦袋','推理和記憶','#4b3f8f','who',1],['看看形狀','對稱與空間','#ff9486','wing'],['加減乘除樂園','加減和乘法','#7cc4f2','garden'],['跟爸媽一起玩','兩人合作和對戰','#ffb3c8','boat'],['拇指特攻隊','手指靈活和反應','#ff8a4c','slide']];
+const mini=(id,x,y,k)=>put(I[id],x,y,k);
+const ICON={
+ ice:['0 0 100 100',`<ellipse cx="50" cy="88" rx="46" ry="10" fill="#8fd8f0"/>`+put(A.penguin,8,4,.84)],
+ tower:['0 0 100 100',`<ellipse cx="50" cy="86" rx="44" ry="8" fill="#ffc845"/><rect x="16" y="58" width="68" height="24" rx="7" fill="#46b8e0"/><rect x="25" y="36" width="50" height="23" rx="7" fill="#ff8fb0"/><rect x="34" y="16" width="32" height="21" rx="7" fill="#ffc845"/><circle cx="50" cy="11" r="6" fill="#e8432e"/><path d="M16 64q8 9 17 0t17 0 17 0 17 0M25 42q6 8 12 0t13 0 13 0 12 0" stroke="#fff6e0" stroke-width="5" fill="none"/>`],
+ line:['0 0 100 100',`<path d="M16 78Q10 44 40 52T78 34" stroke="#2f9a56" stroke-width="30" stroke-linecap="round" fill="none"/><path d="M16 78Q10 44 40 52T70 38" stroke="#6fcf56" stroke-width="20" stroke-linecap="round" fill="none"/><circle cx="76" cy="32" r="20" fill="#ffc845"/><circle cx="70" cy="30" r="3" fill="${INK}"/><circle cx="83" cy="30" r="3" fill="${INK}"/><path d="M70 39q6 6 12 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`+mini('leaf',70,78,.9)],
+ lights:['0 0 100 100',[[28,30,1],[72,30,0],[28,74,0],[72,74,1]].map(([x,y,o])=>`${o?`<circle cx="${x}" cy="${y}" r="24" fill="#ffe08a" opacity=".6"/>`:''}<rect x="${x-14}" y="${y-18}" width="28" height="36" rx="12" fill="${o?'#ffb52e':'#4d5f93'}"/><path d="M${x-7} ${y-20}h14M${x-7} ${y+20}h14" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`).join('')],
+ quilt:['0 0 100 100',`<rect x="2" y="2" width="96" height="96" rx="16" fill="#e8432e"/>${[0,1,2,3].map(i=>`<rect x="${8+i%2*43}" y="${8+(i>>1)*43}" width="41" height="41" rx="8" fill="#fff6e0"/>`+(i<3?put(shape(i%2*3,i>>1?1:3,.8),28+i%2*43,28+(i>>1)*43):num('?',72,73,30,'#e8432e'))).join('')}`],
+ odd:['0 0 100 100',[[0,2,0],[50,2,0],[0,50,1],[50,50,0]].map(([x,y,h])=>put(monster({c:h?1:2,e:2,h,t:0}),x+2,y,.45)).join('')],
+ drum:['0 0 100 100',`<path d="M10 40V72Q50 100 90 72V40Z" fill="#e8432e"/><path d="M10 46L28 78L46 52L64 82L90 50" stroke="#fff6e0" stroke-width="5" fill="none"/><ellipse cx="50" cy="40" rx="40" ry="15" fill="#fff6e0"/><path d="M20 8L44 36M82 6L58 36" stroke="#8a5636" stroke-width="7" stroke-linecap="round"/>`],
+ sudo:['0 0 100 100',`<rect x="2" y="2" width="96" height="96" rx="16" fill="#8a5636"/>${['apple','banana','','flower'].map((k,i)=>`<rect x="${8+i%2*43}" y="${8+(i>>1)*43}" width="41" height="41" rx="8" fill="#fff6e0"/>${k?mini(k,28+i%2*43,29+(i>>1)*43,.85):`<circle cx="28" cy="71" r="6" fill="#e6d3a3"/>`}`).join('')}`],
+ bub:['0 0 100 100',`<circle cx="33" cy="38" r="30" fill="#fff"/><circle cx="70" cy="68" r="27" fill="#ffc845"/><circle cx="82" cy="20" r="10" fill="#fff" opacity=".7"/>${num(3,33,40,36)}${num(2,70,70,34)}`],
+ share:['0 0 100 100',`<ellipse cx="50" cy="72" rx="46" ry="16" fill="#fff6e0"/>`+put(cookie,28,58,.9)+put(cookie,72,58,.9)+put(cookie,50,40,.9)],
+ shop:['0 0 100 100',`<path d="M14 38H86V92H14Z" fill="#fff6e0"/><path d="M10 12H90L98 42H2Z" fill="#e8432e"/><path d="M30 12H50V42H26ZM70 12H90L98 42H74Z" fill="#fff6e0"/>`+put(G.shop.coin(5),50,68,1)],
+ cube:['-46 -52 92 104',[[0,20],[-34,37],[34,37],[0,-20]].slice(0,4).map(([x,y],i)=>put(`<path d="M0-17L34 0 0 17-34 0Z" fill="${['#ffc845','#ff8a7a','#8fd05c','#ffc845'][i]}"/><path d="M-34 0L0 17V51L-34 34Z" fill="${['#f0a63a','#ea6152','#69b23c','#f0a63a'][i]}"/><path d="M34 0L0 17V51L34 34Z" fill="${['#d9841f','#c9463a','#4c922a','#d9841f'][i]}"/>`,x*.6,y*.6-6,.6)).join('')],
+ pairs:['0 0 100 100',`<rect x="6" y="16" width="44" height="60" rx="10" fill="#fff6e0" transform="rotate(-10 28 46)"/><g transform="rotate(-10 28 46)">${put(A.fox,8,26,.4)}</g><rect x="52" y="22" width="44" height="60" rx="10" fill="#ff7d6e" transform="rotate(9 74 52)"/>${put(star,58,36,.85)}`],
+ queue:['0 0 100 100',put(A.frog,46,26,.54)+put(A.rabbit,22,26,.54)+put(A.bear,-4,26,.54)+`<rect x="0" y="78" width="100" height="9" rx="4" fill="#ffc845"/>`],
+ chest:['0 0 100 100',`<rect x="8" y="46" width="84" height="44" rx="6" fill="#a9643a"/><path d="M8 46Q8 14 50 14Q92 14 92 46Z" fill="#c98a55"/><path d="M8 43h84v8H8z" fill="#ffc845"/><rect x="39" y="38" width="22" height="26" rx="5" fill="#ffc845"/><circle cx="50" cy="49" r="4" fill="${INK}"/><path d="M50 49v8" stroke="${INK}" stroke-width="3"/>`],
+ heavy:['0 0 100 100',`<path d="M50 62L64 90H36Z" fill="#ffc845"/><g transform="rotate(14 50 60)"><rect x="0" y="56" width="100" height="8" rx="4" fill="#fff6e0"/>${put(A.chick,0,15,.42)}${put(A.bear,55,13,.45)}</g>`],
+ shade:['0 0 100 100',`<g transform="translate(2 8) scale(.5 .66)">${bot({a:1,l:1,r:0,g:0,h:1})}</g><g transform="translate(48 8) scale(.5 .66)">${bot({a:1,l:1,r:0,g:0,h:1},true)}</g>`],
+ block:['0 0 100 100',`<path d="M8 8H50V50H92V92H50V50H8Z" fill="none"/><g stroke="#fff" stroke-width="2"><path d="M6 6H64V35H35V64H6Z" fill="#ffc845"/><path d="M94 36V94H36V65H65V36Z" fill="#46b8e0"/></g>`],
+ pipe:['0 0 100 100',`<path d="M22 0V38Q22 58 42 58H100" stroke="#7a86a8" stroke-width="30" fill="none"/><path d="M22 0V38Q22 58 42 58H100" stroke="#35a9e6" stroke-width="17" fill="none"/>`+mini('flower',74,30,1.1)],
+ fold:['0 0 100 100',`<path d="M8 14H50V90H8Z" fill="#46b8e0"/><path d="M50 14L86 4V78L50 90Z" fill="#2478a0"/><circle cx="28" cy="40" r="8" fill="#fff"/><ellipse cx="68" cy="34" rx="6.500" ry="8" fill="#fff"/><circle cx="28" cy="68" r="8" fill="#fff"/><ellipse cx="68" cy="61" rx="6.500" ry="8" fill="#fff"/>`]
+};
+Object.assign(ICON,{
+ hop:['0 0 100 100',`<ellipse cx="50" cy="84" rx="46" ry="13" fill="#5fbf55"/><path d="M50 84L92 74V92Z" fill="#7cc4f2"/>`+put(A.frog,10,6,.8)],
+ bugs:['-50 -54 100 104',bug(4)],
+ robo:['0 0 100 100',`<rect x="14" y="18" width="72" height="76" rx="18" fill="#6a58bd"/><path d="M50 18V6" stroke="#4a3b91" stroke-width="6"/><circle cx="50" cy="6" r="6" fill="#e8432e"/><rect x="24" y="28" width="52" height="30" rx="10" fill="#2a2148"/>${num('×2',50,44,22,'#ffc845')}<circle cx="34" cy="76" r="8" fill="#fff6e0"/><circle cx="66" cy="76" r="8" fill="#ffc845"/>`],
+ rocket:['0 0 100 100',`<g transform="rotate(28 50 50)"><path d="M38 82Q50 112 62 82Z" fill="#ffc845"/><path d="M30 56L14 86L34 80ZM70 56L86 86L66 80Z" fill="#e8432e"/><path d="M50 2Q80 30 72 70L66 84H34L28 70Q20 30 50 2Z" fill="#fff6e0"/><path d="M50 2Q64 14 71 34H29Q36 14 50 2Z" fill="#e8432e"/><circle cx="50" cy="54" r="13" fill="#4a5fa8"/><circle cx="50" cy="54" r="9" fill="#8fe3ea"/></g>`]
+});
+Object.assign(ICON,{
+ talk:['0 0 100 100',put(A.bear,-2,34,.56)+put(A.chick,48,38,.52)+`<path d="M14 6H84Q94 6 94 15V26Q94 34 84 34H40L28 44V34H14Q6 34 6 26V15Q6 6 14 6Z" fill="#fff"/>`+put(I.apple,28,20,.55)+put(I.fish,51,20,.55)+put(I.leaf,74,20,.55)],
+ heart:['0 0 100 100',`<path d="M50 94Q4 60 10 30Q18 4 50 28Q82 4 90 30Q96 60 50 94Z" fill="#e8432e"/>`+put(A.chick,14,30,.38)+put(A.bear,48,29,.4)],
+ chili:['0 0 100 100',put(berry,-6,4,.62)+put(berry,-2,44,.56)+put(chili,72,50,1.15)],
+ four:['0 0 100 100',`<rect x="2" y="2" width="96" height="96" rx="18" fill="#3f57b8"/>${[-1,-1,0,-1,0,1,0,1,1].map((v,i)=>`<circle cx="${20+i%3*30}" cy="${20+(i/3|0)*30}" r="12.500" fill="${v<0?'#2f4396':PL[v][2]}"/>${v<0?'':put(A[PL[v][0]],10+i%3*30,9.500+(i/3|0)*30,.2)}`).join('')}`]
+});
+ART.boat=['0 0 230 140',`<ellipse cx="115" cy="122" rx="108" ry="16" fill="#58bfe0"/><path d="M20 118q12-9 24 0t24 0M150 126q12-9 24 0t24 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M112 4h6v90h-6z" fill="#8a5636"/><path d="M118 6L150 18L118 30Z" fill="#e8432e"/>${put(A.chick,50,30,.66)}${put(A.bear,116,28,.68)}<path d="M40 86H190L170 124H60Z" fill="#e8432e"/><path d="M46 97H184L180 105H50Z" fill="#fff6e0"/>`];
+Object.assign(ICON,{
+ catch:['0 0 100 100',put(I.apple,30,20,1.05)+put(I.banana,70,30,1)+'<path d="M8 58H92L82 92Q50 100 18 92Z" fill="#c98a55"/><path d="M12 70H88M15 82H85" stroke="#8a5636" stroke-width="5"/><rect x="2" y="50" width="96" height="13" rx="6.500" fill="#a9643a"/>'],
+ leap:['0 0 100 100','<rect x="58" y="62" width="32" height="34" rx="8" fill="#8a5636"/><ellipse cx="74" cy="63" rx="16" ry="7" fill="#e0ab7f"/><path d="M4 92Q14 58 34 60" stroke="#fff" stroke-width="5" stroke-dasharray="1 10" stroke-linecap="round" fill="none"/>'+put(A.rabbit,18,-4,.68)],
+ bee:['0 0 100 100',put(I.flower,78,76,1.05)+put(I.flower,16,84,.8)+put(bee,48,46,1.35)],
+ mole:['0 0 100 100','<ellipse cx="50" cy="80" rx="48" ry="17" fill="#5a3a24"/>'+put(mole,50,46,1.1)+'<path d="M2 80Q4 100 50 100Q96 100 98 80A48 17 0 0 1 2 80Z" fill="#7cb843"/>']
+});
+ART.slide=['0 0 230 140',`<ellipse cx="115" cy="112" rx="110" ry="24" fill="#e6f5fc"/>${put(ball,196,84,1.15)}${put(ball,30,96,.8)}${put(I.fish,166,34,1.25)}${put(A.penguin,62,18,1)}`];
+ART.garden=['0 0 230 150',`<rect x="6" y="20" width="218" height="126" rx="22" fill="#6b3f25"/><rect x="6" y="14" width="218" height="124" rx="22" fill="#8f5a35"/>${range(8).map(i=>put(carrot,42+i%4*48,52+(i>>2)*56,.92)).join('')}`];
+G.fox.area=0;G.train.area=1;G.saw.area=2;G.who.area=3;G.wing.area=4;
+const tile=(k,big)=>{const[v,a]=big?ART[k]:ICON[k];return`<a class="tile ${big?'big1':''}" href="#${k}">${svg(v,a)}<b>${G[k].name}</b><small data-g="${k}" ${G[k].duo?'data-duo="1"':''}></small></a>`};
+$('bands').innerHTML=AREA.map(([n,t,c,f,d],i)=>`<section class="hill ${d?'dark':''}" style="--c:${c}"><div><h2>${n}</h2><span class="tag">${t}</span><div class="tiles">${tile(f,true)}${Object.keys(G).filter(k=>k!==f&&G[k].area===i).map(k=>tile(k)).join('')}</div></div></section>`).join('');
+$('bands').onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();tap();location.hash=a.hash}};
+$('tips').innerHTML=AREA.map(([n,t],i)=>`<details><summary>${n}（${t}）</summary><dl>${Object.values(G).filter(g=>g.area===i).map(g=>`<dt>${g.name}</dt><dd>${g.tip}</dd>`).join('')}</dl></details>`).join('');
+$('isle').innerHTML=`<div style="display:flex;align-items:center;gap:14px">${svg('0 0 120 90','<ellipse cx="60" cy="74" rx="58" ry="15" fill="#ffe2a0"/><path d="M34 72Q38 44 30 24" stroke="#8a5636" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M30 24Q8 14 2 32Q18 24 30 24Q12 34 12 50Q22 34 30 24Q42 34 50 46Q50 28 30 24Q48 10 62 26Q52 6 30 24Q28 4 14 4Q16 16 30 24" fill="#2f9a56"/>'+put(A.monkey,52,28,.52),'style="width:42%;flex:none"')}<div><h2>去英文小島</h2><p>用聽的學英文，十款遊戲</p></div></div>`;
+$('starIc').innerHTML=svg('0 0 40 40',star);
+function home(){
+  $('stars').textContent=S.stars;const n=nextFriend(),h=FR.filter(f=>f[1]<=S.stars);
+  $('next').textContent=n?`再 ${n[1]-S.stars} 顆星，${NM[n[0]]}就會來森林玩！`:'朋友都到齊了，繼續一起玩吧！';
+  $('friends').innerHTML=h.map(f=>animal(f[0])).join('');opts();document.querySelectorAll('.tile small').forEach(e=>{const n=S.lv[e.dataset.g]||0;e.textContent=n?`第 ${n+1} 關`:e.dataset.duo?'親子一起':'';});window.scrollTo(0,homeY);
+}
+function opts(){$('who').innerHTML=VO.map(v=>`<button data-v="${v[0]}" aria-pressed="${v[0]===(S.who||'a')}">${v[1]}</button>`).join('');$('who').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.who=b.dataset.v;S.voice=true;save();opts();ready();say(LINES[0])});$('oVoice').textContent='唸題目：'+(S.voice?'開':'關');$('oVoice').setAttribute('aria-pressed',S.voice);$('oSound').textContent='音效：'+(S.sound?'開':'關');$('oSound').setAttribute('aria-pressed',S.sound);$('oReset').textContent='從頭開始'}
+$('oVoice').onclick=()=>{S.voice=!S.voice;save();opts();S.voice?say(LINES[0]):hush()};
+$('oSound').onclick=()=>{S.sound=!S.sound;save();opts();tap()};
+$('oReset').onclick=()=>{const b=$('oReset');if(b.textContent==='從頭開始'){b.textContent=window.Sync?.on()?'再按一次，每台裝置都會歸零':'再按一次，星星會歸零';return}S.stars=0;S.other=0;S.lv={};S.ep=Date.now();save();home()};
+const ln='fill="none" stroke="#2a2148" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
+$('bBack').innerHTML=svg('0 0 40 40',`<path d="M24 8L12 20L24 32" ${ln}/>`);
+$('bHint').innerHTML=svg('0 0 40 40',`<path d="M14 27Q14 23 11 20A12 12 0 1 1 29 20Q26 23 26 27Z" fill="#ffc845" stroke="#2a2148" stroke-width="3" stroke-linejoin="round"/><path d="M15 33H25" ${ln}/>`);
+$('bSay').innerHTML=svg('0 0 40 40',`<path d="M6 15H13L22 8V32L13 25H6Z" fill="#2a2148"/><path d="M27 14Q31 20 27 26M32 10Q39 20 32 30" ${ln}/>`);
+$('bBack').onclick=()=>{tap();location.hash='home'};
+$('bHint').onclick=()=>{tap();G[cur].hint()};
+$('bSay').onclick=()=>say($('ask').textContent);
+$('mSolo').onclick=()=>{mode='solo';begin()};$('mDuo').onclick=()=>{mode='duo';begin()};
+addEventListener('hashchange',route);route();if(S.voice)pack(me3()).then(()=>pack(me3(),'2')).then(()=>pack(me3(),'3'))
+  .then(()=>pack(me3(),'4')).catch(()=>{});
+/* 五包聲音都下載好，就可以離線玩（畫面不能關掉） */
+const ready=()=>keepOffline($('off'),['','2','3','4','5'].map(k=>`voice-${me3()}${k}.mp3`));
+ready();
+</script>
+<script src="sync.js"></script>
+</body>
+</html>

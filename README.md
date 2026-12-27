@@ -1,0 +1,13 @@
+# 小腦袋森林和英文小島
+
+給五到七歲孩子的網頁遊戲，中文介面，可以加到手機主畫面離線玩。
+
+- `forest/`：小腦袋森林，40 款動腦和拇指遊戲
+- `english/`：英文小島，10 款聽力和單字遊戲
+- `sw.js`、`offline.js`：離線儲存
+- `tools/update.py`：改過任何檔案後要執行一次，玩家才會收到新版
+
+進度只存在玩家自己的裝置裡，不會傳到任何地方。
+
+字型：jf open 粉圓（Huninn），以及由 SIL International 的 Andika 改作的 Kids Latin。都採用 SIL Open Font License，授權文字在 `fonts/`。這裡放的是只含所需文字的子集。
+語音：以 Kokoro 語音合成模型製作。
