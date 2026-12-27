@@ -32,6 +32,11 @@ h1{font-size:clamp(42px,12vw,60px);line-height:1.05;font-weight:400}
 .count{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;border-radius:99px;padding:4px 16px 4px 10px;font-size:20px;margin-top:12px}
 .count svg{width:28px}
 .friends{display:flex;flex-wrap:wrap;justify-content:center;max-width:720px;margin:14px auto 24px}
+.zlink{position:relative;display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;margin:-8px auto 52px;background:var(--cream);border-radius:34px;padding:6px 22px 6px 12px;color:var(--ink);text-decoration:none;font-size:21px;line-height:1.25;box-shadow:0 5px 0 #d9c08a}.zlink svg{width:56px;height:56px;flex:none}.zlink small{display:block;font-size:15px}
+.dark svg{filter:brightness(0);opacity:.35}
+#zoo{background:var(--ink);min-height:100%;color:#fff}.zbar{position:sticky;top:0;z-index:3;background:var(--ink);display:flex;align-items:center;gap:12px;padding:10px 14px}.zbar h2{font-size:26px;font-weight:400;flex:1}.zbar b{font-weight:400;font-size:20px;color:var(--yellow)}.zbar .ic{display:grid;place-items:center}
+#zoo section{background:var(--c);padding:22px 12px 30px}#zoo h3{max-width:720px;margin:0 auto 10px;font-size:26px;font-weight:400;display:flex;justify-content:space-between;align-items:baseline;color:var(--ink)}#zoo h3 small{font-size:18px}
+.zg{max-width:720px;margin:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:9px}.zg button{background:var(--cream);color:var(--ink);border-radius:22px;padding:8px 4px 9px;position:relative;font-size:17px;line-height:1.2}.zg svg{width:82%;margin:auto}.zg span{display:block;margin-top:4px}.zg .no{background:#2a214833}.zg .no svg{filter:brightness(0);opacity:.42}.zg .nw::after{content:'新';position:absolute;top:-5px;right:-3px;background:var(--go);color:#fff;border-radius:16px;padding:3px 9px;font-size:15px}
 .friends svg{width:clamp(58px,17vw,92px);margin:-4px -3px}
 .hill{display:block;color:var(--ink);text-decoration:none;position:relative;margin-top:-40px;padding:28px 16px 58px;background:var(--c);border-radius:50% 50% 0 0/38px 38px 0 0}
 .hill:nth-of-type(even){border-radius:30% 70% 0 0/38px 34px 0 0}
@@ -144,6 +149,7 @@ svg .shake,svg .glow,svg .pop{transform-box:fill-box;transform-origin:center}
     <div class="count"><span id="starIc"></span><span id="stars">0</span></div>
     <p class="next" id="next"></p>
     <div class="friends" id="friends"></div>
+    <a class="zlink" href="#zoo" id="zlink"></a>
   </header>
   <nav id="bands" aria-label="選一個遊戲"></nav>
   <a class="hill" id="isle" href="../english/" style="--c:#19a9b8;color:#fff"></a>
@@ -164,6 +170,8 @@ svg .shake,svg .glow,svg .pop{transform-box:fill-box;transform-origin:center}
     <div class="opts"><button id="oVoice"></button><button id="oSound"></button><button id="oReset">從頭開始</button></div>
   </section>
 </main>
+
+<main id="zoo" hidden></main>
 
 <main id="play" hidden>
   <div class="bar"><button class="ic" id="bBack" aria-label="回森林"></button><h2 id="ttl"></h2><button class="ic" id="bHint" aria-label="給我提示"></button><button class="ic" id="bSay" aria-label="再唸一次"></button></div>
@@ -202,10 +210,10 @@ const au=new Audio();let turn=0,open=false;
 const CUT={"a":[0,13917,25386,37287,48900,61521,74142,87195,99672,112293,124482,137823,151740,164793,175974,188739,202368,215421,244026,272487,300948,330561,360030,390219,419544,449301,478050,508527,539436,569769,597942,627555,658176,688509,715386,742263,769284,797025,824910,852651,880968,909285,937458,966783,996396,1025433,1051446,1078899,1108368,1136109,1146426,1157319,1167204,1176657,1186398,1198731,1211064,1224261,1247394,1271247,1294956,1318953,1342662,1366659,1390224,1413933,1427850,1441911,1455972,1470033,1483806,1497291,1511496,1525557,1537746,1549215,1561692,1572729,1584918,1595955,1607280,1620909,1634250,1645287,1657332,1666641,1677246,1686123,1697592,1724181,1754946,1771023,1789692,1805913,1822566,1840659,1870704,1901901,1924746,1947015,1972164,1999617,2028366,2039979,2058648,2084661,2102610,2120559,2142252,2159049,2184054,2192931,2219664,2249421,2274426,2284887,2304132,2328993,2344062,2368923,2378232,2410581,2438322,2466927,2493660],"b":[0,15501,27690,39735,51636,65697,79326,93387,106872,120357,133698,148623,163980,178905,190950,204291,219360,233277,262890,292503,322260,352593,383070,413835,445032,475797,507138,538911,570972,602745,632070,662259,694896,725949,754410,782727,811044,840369,869262,898443,928200,958245,987858,1019055,1050396,1081881,1109334,1138227,1168848,1198317,1209066,1220679,1230996,1241457,1251486,1264539,1277736,1291509,1314930,1338927,1363068,1387209,1411206,1435347,1459200,1483341,1497978,1512759,1527828,1543185,1557822,1572603,1588104,1603173,1616658,1629135,1642764,1654521,1668150,1680051,1691952,1706157,1719786,1731687,1745316,1753185,1765374,1774827,1787304,1813893,1847394,1864479,1885740,1905273,1924662,1943763,1975392,2008461,2032170,2056743,2084628,2113953,2145870,2157771,2180760,2207637,2228610,2249295,2273868,2292825,2317398,2326851,2353728,2385213,2414538,2425719,2448276,2473713,2490222,2516379,2524680,2558325,2587362,2615823,2645436],"c":[0,12045,21210,30663,39684,49713,59742,69627,79656,89973,100146,111183,122796,134121,143286,153027,165360,175821,197658,219783,241476,265185,288894,312171,335304,359301,382866,407439,432588,457593,479574,502995,528000,552141,573402,594663,615636,637761,659886,682011,703992,726549,749106,772671,796236,819513,840054,861459,885600,908013,916458,925767,933924,942225,950094,959835,970008,980037,997986,1015647,1033596,1051689,1069638,1087443,1105536,1123629,1136106,1148727,1161060,1173393,1186158,1198347,1210968,1223733,1234338,1243647,1253964,1262841,1273158,1282323,1291488,1302957,1313562,1322295,1332756,1338897,1348062,1355355,1364520,1385349,1411218,1424847,1441788,1457289,1472070,1487427,1513584,1540317,1556682,1577799,1599636,1621473,1647918,1657083,1675176,1695573,1711074,1727439,1747548,1762761,1782006,1789011,1810704,1834557,1859418,1867863,1885956,1905633,1919118,1938795,1944792,1971381,1994946,2020815,2043228]};
 const packs={};
 const me3=()=>VO.some(v=>v[0]===S.who)?S.who:'a';
-const PK={'':()=>[LINES,CUT],2:()=>[LINES2,CUT2],3:()=>[LINES3,CUT3],4:()=>[LINES4,CUT4],5:()=>[LINES5,CUT5]};
+const PK={'':()=>[LINES,CUT],2:()=>[LINES2,CUT2],3:()=>[LINES3,CUT3],4:()=>[LINES4,CUT4],5:()=>[LINES5,CUT5],6:()=>[LINES6,CUT6]};
 function pack(v,k=''){const L=PK[k]()[0],C=PK[k]()[1][v];return packs[v+k]??=fetch(`voice-${v}${k}.mp3`).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>L.map((_,i)=>URL.createObjectURL(new Blob([b.slice(C[i],C[i+1])],{type:'audio/mpeg'})))).catch(e=>{delete packs[v+k];throw e})}
-const known=x=>LINES.includes(x)||LINES2.includes(x)||LINES3.includes(x)||LINES4.includes(x)||LINES5.includes(x);
-const clip=async x=>{const k=LINES.includes(x)?'':LINES2.includes(x)?'2':LINES3.includes(x)?'3':LINES4.includes(x)?'4':'5';return(await pack(me3(),k))[PK[k]()[0].indexOf(x)]};
+const known=x=>LINES.includes(x)||LINES2.includes(x)||LINES3.includes(x)||LINES4.includes(x)||LINES5.includes(x)||LINES6.includes(x);
+const clip=async x=>{const k=LINES.includes(x)?'':LINES2.includes(x)?'2':LINES3.includes(x)?'3':LINES4.includes(x)?'4':LINES5.includes(x)?'5':'6';return(await pack(me3(),k))[PK[k]()[0].indexOf(x)]};
 function hush(){turn++;au.onended=au.onerror=null;au.pause();try{speechSynthesis.cancel()}catch(e){}}
 function robot(t,next){try{const u=new SpeechSynthesisUtterance(t);u.lang='zh-TW';u.rate=.9;u.onend=next;speechSynthesis.speak(u)}catch(e){}}
 function say(t){
@@ -301,16 +309,16 @@ async function win(line,said=line,title){
   busy=true;yay();const g=cur,duo=mode==='duo';
   await wait(1300);
   S.stars++;if(!duo&&miss<3)S.lv[g]=(S.lv[g]||0)+1;save();
-  const fresh=FR.find(f=>f[1]===S.stars),nf=nextFriend();
-  const head=fresh?`哇，${NM[fresh[0]]}來了！`:title?title:miss>1?'你一直試，成功了！':pick(['你想得好仔細！','哇，你發現了！','好聰明的方法！','做到了！']);
-  let foot=nf?`再 ${nf[1]-S.stars} 顆星，${NM[nf[0]]}就會來`:'森林裡的朋友都到齊了';
+  const come=FR.find(f=>f[1]===S.stars),nf=nextFriend();
+  const head=come?`哇，${PET[come[0]].name}來了！`:title?title:miss>1?'你一直試，成功了！':pick(['你想得好仔細！','哇，你發現了！','好聰明的方法！','做到了！']);
+  let foot=nf?`再 ${nf[1]-S.stars} 顆星，就有新朋友來`:'一百二十隻動物都到齊了，你好厲害';
   if(!rested&&Date.now()-began>12e5){rested=true;foot='玩了 20 分鐘囉，站起來看看遠遠的地方吧'}
   const pr=FR.filter(f=>f[1]<=S.stars).pop()[1],need=nf?nf[1]-pr:0,got=S.stars-pr;
   $('win').innerHTML=(range(22).map(i=>`<i class="bit" style="left:${R(100)}%;background:${['#ffc845','#ff7d6e','#46d3d6','#fff6e0'][i%4]};animation-delay:-${Math.random()*2.6}s"></i>`).join(''))+
-   `<div class="card">${animal(fresh?fresh[0]:pick(FR.filter(f=>f[1]<=S.stars))[0],'class="who"')}<h2 id="wT">${head}</h2><p>${line||''}</p>
+   `<div class="card">${pet(come?come[0]:pick(here())[0],'class="who"')}<h2 id="wT">${head}</h2><p>${come?PET[come[0]].fact:line||''}</p>
    <div class="dots">${need>8?`<div class="meter"><i style="width:${got/need*100}%"></i></div>`:range(need).map(i=>svg('0 0 40 40',i<got?star:star.replaceAll('#ffc845','#e6d3a3'))).join('')}</div><p>${foot}</p>
    <div class="row"><button class="big" id="wN">再玩一題</button><button class="big soft" id="wH">回森林</button></div></div>`;
-  $('win').hidden=false;say(head+(said||''));
+  $('win').hidden=false;say(come?'哇，有新朋友來了！'+PET[come[0]].fact:head+(said||''));if(come&&!seen().includes(come[0])){S.seen.push(come[0]);save()}
   $('wN').onclick=()=>{tap();begin()};$('wH').onclick=()=>{tap();location.hash='home'};$('wN').focus({preventScroll:true});
 }
 function begin(){
@@ -322,9 +330,10 @@ function begin(){
   G[cur].start();
 }
 function route(){
-  const h=location.hash.slice(1),g=G[h];if(g&&!cur)homeY=scrollY;tok++;$('win').hidden=true;
+  const h=location.hash.slice(1),g=G[h],z=h==='zoo';if((g||z)&&!cur&&!$('home').hidden)homeY=scrollY;tok++;$('win').hidden=true;$('win').onclick=null;
   hush();
-  $('home').hidden=!!g;$('play').hidden=!g;
+  $('home').hidden=!!g||z;$('play').hidden=!g;$('zoo').hidden=!z;
+  if(z){cur=null;zoo();scrollTo(0,0);return}
   if(!g){cur=null;home();return}
   cur=h;mode='solo';$('play').style.setProperty('--c',g.bg);$('play').style.setProperty('--t',g.dark?'#fff':INK);$('ttl').style.color=g.dark?'#fff':'';
   $('modes').hidden=!g.duo;begin();
@@ -523,6 +532,8 @@ G.wing={name:'蝴蝶照鏡子',skill:'對稱與空間',bg:'#ff9486',duo:true,
 </script>
 <script src="../offline.js"></script>
 <script src="lines2.js"></script>
+<script src="animals.js"></script>
+<script src="lines6.js"></script>
 <script src="more.js"></script>
 <script src="lines3.js"></script>
 <script src="math.js"></script>
@@ -593,14 +604,14 @@ $('tips').innerHTML=AREA.map(([n,t],i)=>`<details><summary>${n}（${t}）</summa
 $('isle').innerHTML=`<div style="display:flex;align-items:center;gap:14px">${svg('0 0 120 90','<ellipse cx="60" cy="74" rx="58" ry="15" fill="#ffe2a0"/><path d="M34 72Q38 44 30 24" stroke="#8a5636" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M30 24Q8 14 2 32Q18 24 30 24Q12 34 12 50Q22 34 30 24Q42 34 50 46Q50 28 30 24Q48 10 62 26Q52 6 30 24Q28 4 14 4Q16 16 30 24" fill="#2f9a56"/>'+put(A.monkey,52,28,.52),'style="width:42%;flex:none"')}<div><h2>去英文小島</h2><p>用聽的學英文，十款遊戲</p></div></div>`;
 $('starIc').innerHTML=svg('0 0 40 40',star);
 function home(){
-  $('stars').textContent=S.stars;const n=nextFriend(),h=FR.filter(f=>f[1]<=S.stars);
-  $('next').textContent=n?`再 ${n[1]-S.stars} 顆星，${NM[n[0]]}就會來森林玩！`:'朋友都到齊了，繼續一起玩吧！';
-  $('friends').innerHTML=h.map(f=>animal(f[0])).join('');opts();document.querySelectorAll('.tile small').forEach(e=>{const n=S.lv[e.dataset.g]||0;e.textContent=n?`第 ${n+1} 關`:e.dataset.duo?'親子一起':'';});window.scrollTo(0,homeY);
+  $('stars').textContent=S.stars;const n=nextFriend(),h=here(),nw=fresh().length;
+  $('next').textContent=n?`再 ${n[1]-S.stars} 顆星，就有新朋友來森林玩！`:'一百二十隻動物都到齊了，你好厲害！';
+  $('friends').innerHTML=h.slice(-7).map(f=>pet(f[0])).join('')+(n?dark(n[0]):'');$('zlink').innerHTML=pet((nw?fresh()[0]:h.at(-1)[0]))+`<span>動物圖鑑<small>${h.length} / ${FR.length} 隻${nw?`，有 ${nw} 隻新朋友！`:''}</small></span>`;opts();document.querySelectorAll('.tile small').forEach(e=>{const n=S.lv[e.dataset.g]||0;e.textContent=n?`第 ${n+1} 關`:e.dataset.duo?'親子一起':'';});window.scrollTo(0,homeY);
 }
 function opts(){$('who').innerHTML=VO.map(v=>`<button data-v="${v[0]}" aria-pressed="${v[0]===(S.who||'a')}">${v[1]}</button>`).join('');$('who').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.who=b.dataset.v;S.voice=true;save();opts();ready();say(LINES[0])});$('oVoice').textContent='唸題目：'+(S.voice?'開':'關');$('oVoice').setAttribute('aria-pressed',S.voice);$('oSound').textContent='音效：'+(S.sound?'開':'關');$('oSound').setAttribute('aria-pressed',S.sound);$('oReset').textContent='從頭開始'}
 $('oVoice').onclick=()=>{S.voice=!S.voice;save();opts();S.voice?say(LINES[0]):hush()};
 $('oSound').onclick=()=>{S.sound=!S.sound;save();opts();tap()};
-$('oReset').onclick=()=>{const b=$('oReset');if(b.textContent==='從頭開始'){b.textContent=window.Sync?.on()?'再按一次，每台裝置都會歸零':'再按一次，星星會歸零';return}S.stars=0;S.other=0;S.lv={};S.ep=Date.now();save();home()};
+$('oReset').onclick=()=>{const b=$('oReset');if(b.textContent==='從頭開始'){b.textContent=window.Sync?.on()?'再按一次，每台裝置都會歸零':'再按一次，星星會歸零';return}S.stars=0;S.other=0;S.lv={};S.seen=[];S.ep=Date.now();save();home()};
 const ln='fill="none" stroke="#2a2148" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
 $('bBack').innerHTML=svg('0 0 40 40',`<path d="M24 8L12 20L24 32" ${ln}/>`);
 $('bHint').innerHTML=svg('0 0 40 40',`<path d="M14 27Q14 23 11 20A12 12 0 1 1 29 20Q26 23 26 27Z" fill="#ffc845" stroke="#2a2148" stroke-width="3" stroke-linejoin="round"/><path d="M15 33H25" ${ln}/>`);
@@ -612,7 +623,7 @@ $('mSolo').onclick=()=>{mode='solo';begin()};$('mDuo').onclick=()=>{mode='duo';b
 addEventListener('hashchange',route);route();if(S.voice)pack(me3()).then(()=>pack(me3(),'2')).then(()=>pack(me3(),'3'))
   .then(()=>pack(me3(),'4')).catch(()=>{});
 /* 五包聲音都下載好，就可以離線玩（畫面不能關掉） */
-const ready=()=>keepOffline($('off'),['','2','3','4','5'].map(k=>`voice-${me3()}${k}.mp3`));
+const ready=()=>keepOffline($('off'),['','2','3','4','5','6'].map(k=>`voice-${me3()}${k}.mp3`));
 ready();
 </script>
 <script src="sync.js"></script>

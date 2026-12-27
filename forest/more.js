@@ -207,7 +207,7 @@ G.bub={name:'湊數泡泡',area:2,bg:'#5cc7d6',tip:"湊十是以後加法的好�
 /* 公平分點心 */
 G.share={name:'公平分點心',area:2,bg:'#7ed6b8',tip:"一輪一輪發，每人先一個。這就是除法的開始。",
  start(){const l=lv(),[m,lo,hi,ex]=tier([0,2,2,3,0],[2,3,2,3,0],[4,3,3,4,0],[6,4,2,4,0],[8,3,2,4,1],[10,3,2,4,2],[13,4,2,3,2],[15,3,2,4,-1],[18,4,2,3,-1]),q=lo+R(hi-lo+1);
-  this.q=Array(m).fill(q);this.c=ex?R(m):-1;if(ex)this.q[this.c]=ex<0?q*2:q+ex;this.have=Array(m).fill(0);this.total=this.q.reduce((a,b)=>a+b);this.who=mix(FR.map(f=>f[0])).slice(0,m);this.draw();
+  this.q=Array(m).fill(q);this.c=ex?R(m):-1;if(ex)this.q[this.c]=ex<0?q*2:q+ex;this.have=Array(m).fill(0);this.total=this.q.reduce((a,b)=>a+b);this.who=mix(Object.keys(NM)).slice(0,m);this.draw();
   onTap(k=>{if(k[0]==='b'){const i=+k[1];if(!this.have[i])return;tap();this.have[i]--;return this.draw()}const i=+k;if(!this.left())return ask('餅乾發完了！點餅乾可以拿回來。');tap();this.have[i]++;this.draw(i);
    if(!this.left()){if(this.have.every((x,j)=>x===this.q[j])){busy=true;good();return win('分得剛剛好，大家都很開心！')}miss++;oops();ask(ex?'數數看，有沒有照規則分？':'有人多、有人少，再調整一下！')}});
   tray.innerHTML='<p class="note" style="margin:0">點動物給餅乾，點餅乾拿回來</p>';
@@ -293,7 +293,7 @@ G.chest={name:'寶箱密碼',area:3,bg:'#3f3a86',dark:true,tip:"每次只換一�
 
 /* 誰最重 */
 G.heavy={name:'誰最重',area:3,bg:'#6a4fa3',dark:true,tip:"小熊比小兔重，小兔比小雞重，那小熊和小雞呢？這是遞移推理。",
- start(){const l=lv(),[n,mode]=tier([0,3,0],[3,4,1],[6,4,2],[9,5,1],[12,5,2],[15,6,2]);this.S=mix(FR.map(f=>f[0])).slice(0,n);this.mode=mode===1?1+R(2):mode?3:0;const P=mix(range(n-1)).map(i=>[this.S[i],this.S[i+1]]);this.P=P;this.i=0;
+ start(){const l=lv(),[n,mode]=tier([0,3,0],[3,4,1],[6,4,2],[9,5,1],[12,5,2],[15,6,2]);this.S=mix(Object.keys(NM)).slice(0,n);this.mode=mode===1?1+R(2):mode?3:0;const P=mix(range(n-1)).map(i=>[this.S[i],this.S[i+1]]);this.P=P;this.i=0;
   const w=P.length>1?2:1,h=Math.ceil(P.length/2);
   scene(`0 0 400 ${Math.max(2,h)*150}`,land(h*140,'#573f8c')+P.map(([a,b],i)=>{const f=R(2),L=f?a:b,Rr=f?b:a,x=P.length%2&&i===P.length-1?200:100+i%2*200,y=70+(i>>1)*150+(h===1?70:0);return`<g transform="translate(${x} ${y})"><path d="M0 24L20 62H-20Z" fill="#ffc845" stroke="#ffc845" stroke-width="6" stroke-linejoin="round"/><g transform="rotate(${f?-13:13} 0 24)"><rect x="-90" y="19" width="180" height="11" rx="5" fill="#fff6e0"/>${put(A[L],-92,-45,.68)}${put(A[Rr],24,-45,.68)}</g></g>`}).join(''));
   tray.innerHTML=`<div class="row" style="gap:8px;flex-wrap:nowrap">${mix(this.S).map(a=>`<button class="opt" style="flex:0 1 84px" data-a="${a}" aria-label="${NM[a]}">${animal(a)}</button>`).join('')}</div>`;

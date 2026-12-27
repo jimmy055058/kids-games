@@ -14,16 +14,18 @@ function merge(){
   const top=Math.max(S.ep||0,...docs.map(d=>d.ep||0)),old=JSON.stringify([S.stars,S.lv]);let mine=own();
   if(S.uid!==uid){
     if(S.uid){mine=docs.find(d=>d.id===S.dev&&(d.ep||0)===top)?.stars||0;S.lv={}}   // 換了帳號：改看新帳號的進度
-    S.uid=uid;S.ep=top;
-  }else if(top>(S.ep||0)){S.ep=top;S.lv={};mine=0}                                  // 別台按了從頭開始
+    S.uid=uid;S.ep=top;S.seen=null;
+  }else if(top>(S.ep||0)){S.ep=top;S.lv={};mine=0;S.seen=null}                                  // 別台按了從頭開始
   S.other=live().filter(d=>d.id!==S.dev).reduce((a,d)=>a+(+d.stars||0),0);S.stars=S.other+mine;
   live().forEach(d=>{for(const k in d.lv||{})if(G[k]&&+d.lv[k]>(S.lv[k]||0))S.lv[k]=+d.lv[k]});
+  S.seen=[...new Set([...seen(),...met()])];                                         // 看過的動物：每台合起來
   keep();if(old!==JSON.stringify([S.stars,S.lv]))show();
 }
-const dirty=()=>{const m=live().find(d=>d.id===S.dev);if((m?.stars||0)!==own()||(S.ep&&!m))return true;return Object.keys(S.lv).some(k=>S.lv[k]>Math.max(0,...live().map(d=>+d.lv?.[k]||0)))};
+const met=()=>live().flatMap(d=>typeof d.z==='string'?d.z.split(' '):[]).filter(k=>Object.hasOwn(PET,k));
+const dirty=()=>{if(seen().some(k=>k!=='fox'&&!met().includes(k)))return true;const m=live().find(d=>d.id===S.dev);if((m?.stars||0)!==own()||(S.ep&&!m))return true;return Object.keys(S.lv).some(k=>S.lv[k]>Math.max(0,...live().map(d=>+d.lv?.[k]||0)))};
 async function push(){
   if(!ref||!docs||writing)return;if(!dirty())return note('已登入，進度會自動同步到你的其他裝置。','ok');
-  writing=true;const body={stars:own(),lv:{...S.lv},ep:S.ep||0};
+  writing=true;const body={stars:own(),lv:{...S.lv},ep:S.ep||0,z:seen().join(' ')};
   try{await ref.doc(S.dev).set(body);docs=docs.filter(d=>d.id!==S.dev).concat({id:S.dev,...body});writing=false;note('已登入，進度會自動同步到你的其他裝置。','ok');if(dirty())later()}
   catch(e){writing=false;if(e?.code==='unavailable'||e?.code==='resource_exhausted'){note('暫時連不上，進度先存在這台，等一下會再試。','wait');later(15000)}else off()}
 }
