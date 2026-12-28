@@ -48,16 +48,16 @@ const FILES={
 "icon-180.png": "7f9b9c8de240bc50d3bfde5229175b125d8c06e54ddfed8e428a59374d34d91c",
 "icon-192.png": "d8195db6f2a7cc971af328f1276b5ef1da5c91958f34cc39b2e625cfdea4dd73",
 "icon-512.png": "b133eda6f492687f063400e2f0d50ebeace03a899c352a2b90df89773fad9d05",
-"index.html": "1cf321742d43ea979bc080c2a795821038f30d45478835eae433556f17a6bf22",
+"index.html": "a43d107f0d0e3ec71678bb2c11e755b12014a9cd83306cdfb17b6070308785f6",
 "manifest.webmanifest": "7ed8b73bed57200b22c64a1e0d8711f359bf2e14f6829a630f8c0cb41064904d",
 "offline.js": "f3a2dab2c1ec1d255e306e2b8e8227e24fe687e5afa3023e1220ac8fb8c257f0",
 "town/core.js": "fc9ed34b1ce447c5ba9e27231665af34b2fc45b593b3c22b12bc722ef84d94f6",
 "town/data.js": "40f61ecf2d0df2f379deb5fd9f209776d2d8779d6a2897347551bf9f599088e0",
 "town/games.js": "4f32eab02e40c4e350c2c8b42a559ded568b2f054182458d4fb9e857e9803648",
 "town/index.html": "09b36096dff9139aa0e1fb683f06130f30893dc01676f57fa998a131da420d0e",
-"town/lines.js": "aa0b19c34b01f9eb0e8f1157bb6b7792be34cfa6dde7cdb2bb4506016b6f0137",
+"town/lines.js": "8a7e66162567e55e36c532970bfa353fad7fb07fc7a8495dd811177a091b2efc",
 "town/town.js": "00d2ce582eea65942669c925b15cc748e792d495a1d0b4d7b4cecc68ce5be3ab",
-"town/voice-t.mp3": "fef698e63a481b07895dc713966aa333a06dd23302dde8c4274820d0458e11bf"
+"town/voice-t.mp3": "cc9b08387b76ec5ab5716a7b26d2697628112473b4a6d6f7151537bf4d41ddfe"
 };
 const BOX='kids-games',ROOT=new URL('./',location.href),key=p=>new URL(p+'?v='+FILES[p].slice(0,16),ROOT).href,big=p=>p.endsWith('.mp3');
 const TYPE={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',mp3:'audio/mpeg',png:'image/png',woff2:'font/woff2',webmanifest:'application/manifest+json'};
