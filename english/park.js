@@ -5,6 +5,8 @@ const GATE=5,EN=['Forest','Farm','Savanna','Rainforest','Ice World','Ocean','Pon
 const ID=Object.fromEntries(PARK.flatMap((g,z)=>g.L.map(a=>[a[0],a])));
 const zoo=()=>Array.isArray(S.zoo)?S.zoo:S.zoo=[],met=()=>Array.isArray(S.met)?S.met:S.met=[];
 const forest=()=>{try{return Math.max(0,+JSON.parse(localStorage.getItem('brain-forest')||'{}').stars||0)}catch(e){return 0}};
+/* 注音小鎮做好的名牌（只讀） */
+const tags=()=>{try{return JSON.parse(localStorage.getItem('bopomo-town')||'{}').tags||{}}catch(e){return{}}};
 const lives=(a,f=forest())=>a[3]<=f||met().includes(a[0]);
 const home4=(z,f=forest())=>PARK[z].L.filter(a=>lives(a,f));
 const keysLeft=()=>Math.max(0,Math.min(PARK.length,Math.floor(stars()/GATE))-zoo().length);
@@ -39,12 +41,12 @@ async function unlock(b){
 }
 let hello=null;
 function area(z){
-  const g=PARK[z],f=forest(),L=home4(z,f),nw=L.filter(a=>!met().includes(a[0])),first=hello===z;hello=null;
+  const g=PARK[z],f=forest(),tg=tags(),L=home4(z,f),nw=L.filter(a=>!met().includes(a[0])),first=hello===z;hello=null;
   P().style.setProperty('--c',g.c);
   P().innerHTML=`<div class="bar" style="color:#fff">${back('zoo','回動物園')}<h2>${g.n}<small class="en">${EN[z]}</small></h2><button class="ic" id="pkS" aria-label="再聽一次">${$('bSay').innerHTML}</button></div>
   <div class="ask" aria-live="polite"><p class="en" id="pkE">${EN[z]}</p><p id="pkT">${L.length?'點一下，聽牠的英文名字':'動物還在森林裡，去把牠們找出來'}</p></div>
   <div class="pkb">${L.length>2?'<button class="big" id="pkQ">玩找動物</button>':''}${L.length<g.L.length?'<a class="big soft" href="../forest/">去森林找</a>':''}</div>
-  <div class="pka">${[...L,...g.L.filter(a=>!L.includes(a))].map(a=>{const on=lives(a,f),i=nw.indexOf(a);return`<button data-b="${a[0]}" class="${on?'':'no'} ${i>=0?'in':''}" style="--d:${.3+i*.35}s" ${on?'':'aria-label="還沒找到的動物"'}>${beast(a)}<span class="en">${on?a[1]:'?'}</span></button>`}).join('')}</div>`;
+  <div class="pka">${[...L,...g.L.filter(a=>!L.includes(a))].map(a=>{const on=lives(a,f),i=nw.indexOf(a);return`<button data-b="${a[0]}" class="${on?'':'no'} ${i>=0?'in':''}" style="--d:${.3+i*.35}s" ${on?'':'aria-label="還沒找到的動物"'}>${beast(a)}<span class="en">${on?a[1]:'?'}</span>${on&&typeof tg[a[0]]==='string'?`<small class="pkt">${tg[a[0]].replace(/(\S+)˙/g,'˙$1')}</small>`:''}</button>`}).join('')}</div>`;
   quiz=null;let last=[];const talk=(l,again)=>{last=l;return say(l)};
   $('pkS').onclick=()=>say(quiz?[where(quiz.L[quiz.i])]:last.length?last:L.slice(0,1).map(isa));
   nw.forEach(a=>met().push(a[0]));if(nw.length)save();
@@ -56,7 +58,7 @@ async function touch(b){
   const a=ID[b.dataset.b],on=!b.classList.contains('no'),t=tok;
   if(!quiz){
     if(!on){again(b,'shake');$('pkE').textContent='?';$('pkT').textContent=`森林再 ${Math.max(1,a[3]-forest())} 顆星，就會找到牠`;return say([ZH.far])}
-    tap();again(b,'pop');$('pkE').textContent=isa(a);$('pkT').textContent=a[2];return say([isa(a)])}
+    tap();again(b,'pop');$('pkE').textContent=isa(a);$('pkT').textContent=a[2]+(typeof tags()[a[0]]==='string'?'　'+tags()[a[0]].replace(/(\S+)˙/g,'˙$1'):'');return say([isa(a)])}
   if(quiz.busy||!on)return;const q=quiz.L[quiz.i];
   if(a!==q){oops();again(b,'shake');if(++quiz.miss>1)again(P().querySelector(`[data-b="${q[0]}"]`),'glow');return say([isa(a),where(q)])}
   quiz.busy=true;good();again(b,'pop');$('pkE').textContent=isa(a);await Promise.race([say([SAY.yes,isa(a)]),new Promise(r=>setTimeout(r,4500))]);if(t!==tok||!quiz)return;
@@ -79,7 +81,7 @@ const css=document.createElement('style');css.textContent=`#park{min-height:100%
 .pkg{margin:4px auto 18px;width:calc(100% - 24px);max-width:600px;background:var(--cream);border-radius:28px;padding:16px 14px 18px;text-align:center}.pkg h3{font-size:25px;line-height:1.2}.pkg p{margin-top:10px}.pkd{display:flex;gap:10px;justify-content:center;margin-top:12px}.pkd button{flex:1;max-width:150px;transition:opacity .3s,transform .3s}.pkd button:active{transform:scale(.96)}.pkd svg{width:100%}.pko{opacity:.25}.pkL,.pkR{transition:transform .8s ease-in}.pkL{transform-origin:20px 0}.pkR{transform-origin:100px 0}.open .pkL,.open .pkR{transform:scaleX(.12)}.open .pkK{opacity:0;transition:opacity .2s}.open svg>path:first-child{fill:var(--z)}.open{transform:scale(1.08)}
 .pkp{display:flex;gap:4px;justify-content:center;margin:8px 0}.pkp svg{width:34px!important;margin:0!important}
 .pkz{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:12px;padding:0 12px;max-width:760px;margin:auto}.pkz a{background:var(--c);color:#fff;border-radius:24px;padding:12px 10px 14px;text-align:center;text-decoration:none;box-shadow:0 5px 0 #0002,inset 0 0 0 3px #fff5}.pkz b{display:block;font-weight:400;font-size:23px;line-height:1.2;margin-top:4px}.pkz i{display:block;font-style:normal;font-size:15px;line-height:1.3}.pkz small{display:inline-block;background:var(--ink);border-radius:99px;padding:3px 12px;font-size:14px;margin-top:8px}.pkf{display:flex;justify-content:center;height:62px}.pkf svg{width:62px;margin:0 -10px}.pkx{filter:brightness(0);opacity:.3}.pkr{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:420px;margin:20px auto;padding:0 16px;opacity:.75}.pkr svg{width:46px}.pkg p,.pkg h3,.pkn,.pkw b{text-wrap:balance}.pkn{text-align:center;padding:0 20px;font-size:18px}
-.pka{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;padding:10px 12px;max-width:640px;margin:auto}.pka button{background:#ffffff38;border-radius:22px;padding:6px 4px 8px;min-height:118px;overflow:hidden}.pka svg{width:100%;height:80px}.pka span{display:block;font-size:16px;line-height:1.15;background:#fff;border-radius:12px;margin:4px 3px 0;padding:4px 2px;overflow-wrap:break-word}.pka .no{background:#00000014}.pka .no svg{filter:brightness(0);opacity:.28}.pka .no span{background:#fff6;min-width:0}.pka .in svg{animation:pkin .8s var(--d) both ease-out}@keyframes pkin{0%{transform:translateX(-130%) rotate(-8deg)}35%{transform:translateX(-70%) rotate(8deg)}70%{transform:translateX(-25%) rotate(-6deg)}to{transform:none}}.quiz .no{visibility:hidden}.quiz .pka span{visibility:hidden}
+.pka{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;padding:10px 12px;max-width:640px;margin:auto}.pka button{background:#ffffff38;border-radius:22px;padding:6px 4px 8px;min-height:118px;overflow:hidden}.pka svg{width:100%;height:80px}.pka span{display:block;font-size:16px;line-height:1.15;background:#fff;border-radius:12px;margin:4px 3px 0;padding:4px 2px;overflow-wrap:break-word}.pka .no{background:#00000014}.pka .no svg{filter:brightness(0);opacity:.28}.pka .no span{background:#fff6;min-width:0}.pka .in svg{animation:pkin .8s var(--d) both ease-out}@keyframes pkin{0%{transform:translateX(-130%) rotate(-8deg)}35%{transform:translateX(-70%) rotate(8deg)}70%{transform:translateX(-25%) rotate(-6deg)}to{transform:none}}.pkt{display:block;background:#ffc845;border-radius:10px;margin:4px 3px 0;padding:3px 2px;font-size:14px;line-height:1.3}.quiz .pkt{visibility:hidden}.quiz .no{visibility:hidden}.quiz .pka span{visibility:hidden}
 #park .ask{position:sticky;top:64px}.pkb{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:10px 12px}.pkb a,.pkw{text-decoration:none}.pkb a{display:grid;place-items:center}
 .pkw{display:flex;align-items:center;justify-content:center;gap:12px;background:#d9f0bd;color:var(--ink);border-radius:22px;padding:8px 14px;margin-top:12px;min-height:52px}.pkw>svg{width:58px;flex:none}.pkw b{font-weight:400;font-size:18px;line-height:1.3}`;document.head.append(css);
 return{open,entry,gift,keysLeft,key:ZH.key};
