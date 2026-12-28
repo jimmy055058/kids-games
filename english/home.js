@@ -41,5 +41,5 @@ function route(){const h=location.hash.slice(1),v=G[h]?'play':h==='book'?'book':
   for(const i of['home','book','play'])$(i).hidden=i!==v;cur=null;
   if(v==='play'){cur=h;$('play').style.setProperty('--c',G[h].bg);pack(S.voice).catch(()=>{});begin()}else if(v==='book'){book();scrollTo(0,0)}else{home();scrollTo(0,homeY)}}
 /* 兩包聲音都下載好，就可以離線玩（畫面不能關掉） */
-const ready=()=>keepOffline($('off'),['','2'].map(k=>`voice-${S.voice}${k}.mp3`));
+const ready=()=>keepOffline($('off'),['','2'].map(k=>`voice-${S.voice}${k}-tw.mp3`));
 addEventListener('hashchange',route);route();ready();

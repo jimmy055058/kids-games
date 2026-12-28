@@ -26,7 +26,7 @@ const tap=()=>tone([520]),good=()=>tone([660,880]),oops=()=>tone([330,290],'sine
 /* 預錄語音：lines.js 的 LINES 第 i 句，是 voice-<代號>.mp3 的 CUT[代號][i] 到 [i+1] */
 const VO=[['a','Maple 姐姐（美式）'],['b','Sol 姐姐（美式）'],['c','Vale 姐姐（英式）']];
 const au=new Audio(),packs={};let turn=0,open=false;
-const pack=(v,k='')=>packs[v+k]??=fetch(`voice-${v}${k}.mp3`).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>(k?LINES2:LINES).map((_,i)=>URL.createObjectURL(new Blob([b.slice((k?CUT2:CUT)[v][i],(k?CUT2:CUT)[v][i+1])],{type:'audio/mpeg'})))).catch(e=>{delete packs[v+k];throw e});
+const pack=(v,k='')=>packs[v+k]??=fetch(`voice-${v}${k}-tw.mp3`).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>(k?LINES2:LINES).map((_,i)=>URL.createObjectURL(new Blob([b.slice((k?CUT2:CUT)[v][i],(k?CUT2:CUT)[v][i+1])],{type:'audio/mpeg'})))).catch(e=>{delete packs[v+k];throw e});
 function hush(){turn++;au.onended=au.onerror=null;au.pause();try{speechSynthesis.cancel()}catch(e){}}
 const robot=t=>new Promise(r=>{try{const u=new SpeechSynthesisUtterance(t);u.lang=/[\u4e00-\u9fff]/.test(t)?'zh-TW':'en-US';u.rate=.8;u.onend=u.onerror=r;speechSynthesis.speak(u);setTimeout(r,4000)}catch(e){r()}});
 /* 一句接一句唸完才 resolve；被下一次 say 打斷也會 resolve */
