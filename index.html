@@ -38,6 +38,8 @@ button{font:inherit;color:var(--ink);background:#fff;border:0;border-radius:26px
 <section class="g">
   <h2 style="margin-top:0">離線玩</h2>
   <p id="off" role="status"></p>
+  <p id="ver">版本 3：12 月 28 日，ㄅㄆㄇ改用真人發音</p>
+  <p><button id="chk">檢查更新</button></p>
   <div id="how">
     <h2>加到手機主畫面</h2>
     <button id="add" hidden>加到主畫面</button>
@@ -54,6 +56,7 @@ button{font:inherit;color:var(--ink);background:#fff;border:0;border-radius:26px
 const $=i=>document.getElementById(i),ls=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}},v=x=>'abc'.includes(x||'?')?x:'a';
 const e=v(ls('english-island').voice);
 keepOffline($('off'),['','2','3','4','5','6'].map(k=>`forest/voice-t${k}.mp3`).concat('town/voice-t.mp3',['','2','3'].map(k=>`english/voice-${e}${k}-tw.mp3`)));
+$('chk').onclick=()=>checkNew(t=>$('chk').textContent=t);
 const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;$('how').hidden=!!app;
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;$('ios').hidden=!ios;$('and').hidden=ios;
 addEventListener('beforeinstallprompt',x=>{x.preventDefault();$('add').hidden=false;$('add').onclick=()=>{x.prompt();$('add').hidden=true}});

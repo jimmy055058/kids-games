@@ -19,3 +19,12 @@ async function keepOffline(el,urls){
     navigator.storage?.persist?.().catch(()=>{});say('ok','已經存好。關掉再打開、沒有網路，都可以玩。');return true;
   }catch(e){say('no',navigator.serviceWorker?'還沒存完。連上網路後，關掉再打開一次。':'這個瀏覽器不能離線玩。請用 Safari 或 Chrome 打開。');return false}finally{keptOk()}
 }
+
+/* 主畫面版從背景回來不會重新載入，所以回到選單時也問一次有沒有新版 */
+if(window.MENU)document.addEventListener('visibilitychange',()=>{if(!document.hidden)navigator.serviceWorker?.getRegistration().then(r=>r&&r.update()).catch(()=>{})});
+async function checkNew(say){
+  try{say('正在檢查…');const r=await navigator.serviceWorker.getRegistration();await r.update();
+    if(!r.installing&&!r.waiting)return say('已經是最新版');
+    say('正在下載新版…');setTimeout(()=>say('關掉再打開一次，就會換成新版'),25000);
+  }catch(e){say('連不上網路，等一下再按')}
+}
