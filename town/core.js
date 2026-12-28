@@ -26,8 +26,8 @@ const BEAST=Object.fromEntries(PARK.flatMap(g=>g.L.map(a=>[a[0],a])));
 const forest=()=>{try{return Math.max(0,+JSON.parse(localStorage.getItem('brain-forest')||'{}').stars||0)}catch(e){return 0}};
 const found=()=>{const f=forest();return Object.values(BEAST).filter(a=>a[3]<=f).sort((a,b)=>a[3]-b[3]).map(a=>a[0])};
 const PIX={...PIC,boat:put(boat,50,52,1.1)};
-const draw=(k,x='')=>svg('-6 -4 112 112',BEAST[k]?BEAST[k][4]:PIX[k],x);
-const art=k=>BEAST[k]?BEAST[k][4]:PIX[k];
+const draw=(k,x='')=>svg('-6 -4 112 112',art(k),x);
+const art=k=>BEAST[k]?BEAST[k][4]+WEAR.dress(k):PIX[k];
 
 /* 聲調自己畫，字型裡的太小 */
 const TS={'ˊ':'<path d="M7 17L17 7"/>','ˇ':'<path d="M5 8L12 17L19 8"/>','ˋ':'<path d="M7 7L17 17"/>','˙':'<circle cx="12" cy="12" r="2.500"/>'};

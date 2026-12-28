@@ -7,11 +7,11 @@ const FILES={
 "english/friends.js": "869a5862d5ac48d3bd86ea99d4fe3e4c6e11056efd6fea5e295adce33c3100d7",
 "english/games.js": "119e24e4782ba08f7f445d72da73e96acbe5f11006cd9c864747037ef03fb048",
 "english/home.js": "b255577328b7a3093c6333d1e049cbcff691d9eaa24036e87f0bf66e4fef16e2",
-"english/index.html": "86fddf0f70a050d0907a33740c4cfba8bd17dcf6a17336b9847c4a97bfbfd655",
+"english/index.html": "b09ff371077d56c12a99da30f65574617a3620149fdd5d70d6e544ac81ba1e31",
 "english/lines.js": "691e0e5574513fdd26b7ed9c16a09af87cef8d055a723097f4f1d846722bc50e",
 "english/lines2.js": "bf468018bf0dccd612eafeb91552b11b91e49336074d5c67e28137510229ce3e",
 "english/lines3.js": "6d38c4fbd5459dbc03fca3848eef72405a450df6c52f11697bf7168968d6b41f",
-"english/park.js": "c9f5161a4e5112e8e518afbc3deff40b692f709553812f9cb510f0205bed400a",
+"english/park.js": "1fa7f2e676699e15f31566f5389ce45c87ebe342e5c777fdd055adab35fd52ad",
 "english/sync.js": "7ea312c8195f5f2125e4460b3a5ca7b791ce6e6a9ed4ab22f3b9f6db717d978c",
 "english/voice-a-tw.mp3": "7a182e3c6da0be50b6825e080c37a2de36058cd935a4b9784f466bb61396eef0",
 "english/voice-a2-tw.mp3": "1a6a7eda6dc70cfe48f98725374c60e7bd9e6901645a09be4085fec9d2d55d9e",
@@ -24,12 +24,12 @@ const FILES={
 "english/voice-c3-tw.mp3": "539a91dc521d68fbc91630a750de09a3e9753f252da4cf81a20e8c39843b03cc",
 "english/words.js": "2eda261f6907dc6bf513768daf5846f0990d5b7ba893a5c4aeb85090109d9f13",
 "fonts/fonts.css": "ad02860e0734f52bbddb7c6754ebe96f4074bc978949090f3a4fe2244f8fae91",
-"fonts/huninn.woff2": "4a54081c384a6a2dfde858a9d7ec7b6cff5b03b09c01714f1b539782bbd70fd3",
+"fonts/huninn.woff2": "c8d5a78fbdc4eb848b9b632aa09336a1513809e0acf531ed4280e0756314f390",
 "fonts/kids-latin-bold.woff2": "865c915d15ff9cc6a930345bf48fa12857801f7f527c9f7a10cf7407add9d6e2",
 "fonts/kids-latin.woff2": "70808b0461d0da7775ae9d4fbfa99c034e765dfe5526626b924268596b7a0c3e",
-"forest/animals.js": "ce9cdeab7fbc55606150d14e61ae47568cfd39b75cc7228b48a77f5024c41a85",
+"forest/animals.js": "656d85ec4b91d44d06beb95419ba31837cce48df37e75d3141d3426d3e0c7797",
 "forest/duo.js": "c04e96f1bb1e64b1e4514ac5305551477ac6cdc844219a2bae5077d0d2b40a2f",
-"forest/index.html": "c30375c2a9aee96d103d63310bf923e707638a78cae0974580781306d00fd73c",
+"forest/index.html": "54223094f8874c1be1795ec1f371de8cdf0aac2d1d2d72589f86fd9d337f07ca",
 "forest/lines2.js": "b81bef311e19a5f54e1983415182ab93649c69ffa2edefd95bf7faa018b2911b",
 "forest/lines3.js": "33dc93331b45e5ee2538b3e206d4a28ff5595f02c57195d4e7430ce8e5f8d654",
 "forest/lines4.js": "121b189d4ca7b3980ee29dfee0a90b1bb72778658fb6cdf2ca23c54ec2610903",
@@ -48,18 +48,26 @@ const FILES={
 "icon-180.png": "7f9b9c8de240bc50d3bfde5229175b125d8c06e54ddfed8e428a59374d34d91c",
 "icon-192.png": "d8195db6f2a7cc971af328f1276b5ef1da5c91958f34cc39b2e625cfdea4dd73",
 "icon-512.png": "b133eda6f492687f063400e2f0d50ebeace03a899c352a2b90df89773fad9d05",
-"index.html": "96ebfd7aa5aef4f9dd66f4f0650ffea69f9dd989cdfb481eb181af9f4c127c7a",
+"index.html": "bdf7121fdd677959f22975410175d6e3237713d239e6513921a1281a3dd4bd04",
+"life/core.js": "e9c708392001afaac81eb6ebfef2b1e1e5081e645ca3b648cadd26c517e6b43f",
+"life/data.js": "f4b929a7be413fcc668a4df7a636b9be14b61a8e8b060d5c7e7455167eebe064",
+"life/games.js": "a5e17b9896315f4b36097fc4ba5ffd8675ee79dfff2ee640f2a62d5bcd3d87f2",
+"life/home.js": "70673ad4f79f20fb1348bf048777e1209eef999f3cc84cadbcdc34aececcc34c",
+"life/index.html": "c7258532843deab26e06ecabdcb45babf9206e2bc0096146ea28c81f7c0a8f47",
+"life/lines.js": "1bdb5f93d1ae50c617a00a8886df8e3ac9891e0fcc87e81fbc3c31ba84edb964",
+"life/voice-l.mp3": "9386751e2e25fb4901dc5394007901f96bb5491848c9320f1084775043e6bc28",
 "manifest.webmanifest": "7ed8b73bed57200b22c64a1e0d8711f359bf2e14f6829a630f8c0cb41064904d",
 "offline.js": "f3a2dab2c1ec1d255e306e2b8e8227e24fe687e5afa3023e1220ac8fb8c257f0",
-"town/core.js": "fc9ed34b1ce447c5ba9e27231665af34b2fc45b593b3c22b12bc722ef84d94f6",
+"town/core.js": "8eaf4a72f6212c302de19389170b1e3737d237bd406cfa6cfc5c6eb37e794dbc",
 "town/data.js": "6b3366d57ecc622f8b52fa3768566881384788a897954d16630c89942e8d97e1",
 "town/games.js": "4f32eab02e40c4e350c2c8b42a559ded568b2f054182458d4fb9e857e9803648",
 "town/games2.js": "592061ab91fb55bfbc4a1ac7382541b28c5bedc37ddb69a12a9b71e4f4d0264d",
-"town/index.html": "f1cf13c4a1fb150eb700334a46432fd7a43fdc23d1677637e1b856de849218d5",
+"town/index.html": "675fb2a8260adf48af61e04f9fdafea21a24d42c829542b3679b538d616a5132",
 "town/lines.js": "ac59f6764f82179270b143dbc9381eee33d7020173973392c854edcc05e5b549",
 "town/strokes.js": "99b1c2a854274024997999a1c105fc603e2b47751b093e2b5afd5b99f7a1e0d3",
 "town/town.js": "29556cc05386dae966e267996fc45d38df16c328a934fcc23c747b6023234cb3",
-"town/voice-t.mp3": "51e8333ca7d05e54f600e68adf399ee1f697c0ae9b2b7ba766566350d71fcf65"
+"town/voice-t.mp3": "51e8333ca7d05e54f600e68adf399ee1f697c0ae9b2b7ba766566350d71fcf65",
+"wear.js": "a1a0d8322dc8f8b138ac24b57e2af69aec8b5859e4187b76292e733ff3e0a341"
 };
 const BOX='kids-games',ROOT=new URL('./',location.href),key=p=>new URL(p+'?v='+FILES[p].slice(0,16),ROOT).href,big=p=>p.endsWith('.mp3');
 const TYPE={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',mp3:'audio/mpeg',png:'image/png',woff2:'font/woff2',webmanifest:'application/manifest+json'};
@@ -81,7 +89,7 @@ addEventListener('message',e=>{if(e.data==='swap')skipWaiting()});
 addEventListener('fetch',e=>{
   const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==ROOT.origin||!u.pathname.startsWith(ROOT.pathname))return;
   let p=decodeURIComponent(u.pathname.slice(ROOT.pathname.length));
-  if(p==='forest'||p==='english'||p==='town')return e.respondWith(Response.redirect(new URL(p+'/',ROOT).href));
+  if(p==='forest'||p==='english'||p==='town'||p==='life')return e.respondWith(Response.redirect(new URL(p+'/',ROOT).href));
   if(p===''||p.endsWith('/'))p+='index.html';
   if(FILES[p])e.respondWith(get(p).catch(x=>fetch(e.request)));
 });

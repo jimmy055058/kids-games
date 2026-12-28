@@ -11,7 +11,7 @@ const lives=(a,f=forest())=>a[3]<=f||met().includes(a[0]);
 const home4=(z,f=forest())=>PARK[z].L.filter(a=>lives(a,f));
 const keysLeft=()=>Math.max(0,Math.min(PARK.length,Math.floor(stars()/GATE))-zoo().length);
 const more=()=>GATE-stars()%GATE,full=()=>zoo().length>=PARK.length;
-const beast=(a,x='')=>svg('-6 -4 112 112',a[4],x);
+const beast=(a,x='')=>svg('-6 -4 112 112',a[4]+WEAR.dress(a[0]),x);
 const isa=a=>`It's ${/^[aeio]/.test(a[1])?'an':'a'} ${a[1]}!`,where=a=>`Where is the ${a[1]}?`;
 const ZH={key:'可以開一扇新的大門了，快去動物園！',pick:'選一扇門，打開看看！',come:'哇，有新朋友搬進來了！',far:'牠還在森林裡，去把牠找出來吧！',quiz:'聽聽看，是哪一隻動物？點點看！',need:'再多拿幾顆星星，就能打開下一扇大門！',open:z=>`開門囉！這裡是${PARK[z].n}！`};
 const back=(to,t)=>`<button class="ic" data-go="${to}" aria-label="${t}">${$('bBack').innerHTML}</button>`;

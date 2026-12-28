@@ -259,7 +259,7 @@ woodpecker 啄木鳥 啄木鳥用嘴巴敲樹，找蟲子吃。
 eagle 老鷹 老鷹在高高的天上，也看得到小老鼠。`]
 ].map(([n,c,t])=>({n,c,L:t.split('\n').map(x=>{const[id,name,...f]=x.split(' ');return{id,name,fact:f.join(' ')}})}));
 const PET={};ZOO.forEach(g=>g.L.forEach(a=>PET[a.id]=a));
-const pet=(id,x='')=>svg('-6 -4 112 112',A[id]||Z[id],x);
+const pet=(id,x='')=>svg('-6 -4 112 112',(A[id]||Z[id])+WEAR.dress(id),x);
 
 /* 什麼時候來：原本十二隻的星星數不變；新的穿插在中間，越後面隔越久 */
 {
