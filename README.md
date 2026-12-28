@@ -4,7 +4,7 @@
 
 - `forest/`：小腦袋森林，40 款動腦和拇指遊戲，120 隻動物的圖鑑
 - `english/`：英文小島，10 款聽力和單字遊戲
-- `town/`：注音小鎮，四款注音遊戲和打烏雲怪
+- `town/`：注音小鎮，八款注音遊戲和打烏雲怪
 - `sw.js`、`offline.js`：離線儲存
 - `tools/update.py`：改過任何檔案後要執行一次，玩家才會收到新版
 
@@ -12,4 +12,4 @@
 
 字型：jf open 粉圓（Huninn），以及由 SIL International 的 Andika 改作的 Kids Latin。都採用 SIL Open Font License，授權文字在 `fonts/`。這裡放的是只含所需文字的子集。
 語音：中文以聯發創新基地 BreezyVoice（Apache-2.0）合成，英文以 Kokoro 語音合成模型製作。
-注音符號發音：2017 © 教育部，國語注音符號手冊-開放部件，依「創用CC 姓名標示 4.0 國際版」（https://creativecommons.org/licenses/by/4.0/deed.zh_TW）使用，轉為 MP3 並調整音量。
+注音符號發音和筆順：2017 © 教育部，國語注音符號手冊-開放部件，依「創用CC 姓名標示 4.0 國際版」（https://creativecommons.org/licenses/by/4.0/deed.zh_TW）使用，聲音轉為 MP3 並調整音量，筆順取中心線。
