@@ -12,3 +12,4 @@
 
 字型：jf open 粉圓（Huninn），以及由 SIL International 的 Andika 改作的 Kids Latin。都採用 SIL Open Font License，授權文字在 `fonts/`。這裡放的是只含所需文字的子集。
 語音：中文以聯發創新基地 BreezyVoice（Apache-2.0）合成，英文以 Kokoro 語音合成模型製作。
+注音符號發音：2017 © 教育部，國語注音符號手冊-開放部件，依「創用CC 姓名標示 4.0 國際版」（https://creativecommons.org/licenses/by/4.0/deed.zh_TW）使用，轉為 MP3 並調整音量。
