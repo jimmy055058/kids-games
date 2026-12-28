@@ -25,15 +25,17 @@ const tap=()=>tone([520]),good=()=>tone([660,880]),oops=()=>tone([330,290],'sine
 
 /* 預錄語音：lines.js 的 LINES 第 i 句，是 voice-<代號>.mp3 的 CUT[代號][i] 到 [i+1] */
 const VO=[['a','Maple 姐姐（美式）'],['b','Sol 姐姐（美式）'],['c','Vale 姐姐（英式）']];
+/* 三包語音：基本、第二批遊戲、動物園 */
+const LPK={'':[LINES,CUT],2:[LINES2,CUT2],3:[LINES3,CUT3]};
 const au=new Audio(),packs={};let turn=0,open=false;
-const pack=(v,k='')=>packs[v+k]??=fetch(`voice-${v}${k}-tw.mp3`).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>(k?LINES2:LINES).map((_,i)=>URL.createObjectURL(new Blob([b.slice((k?CUT2:CUT)[v][i],(k?CUT2:CUT)[v][i+1])],{type:'audio/mpeg'})))).catch(e=>{delete packs[v+k];throw e});
+const pack=(v,k='')=>packs[v+k]??=fetch(`voice-${v}${k}-tw.mp3`).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>LPK[k][0].map((_,i)=>URL.createObjectURL(new Blob([b.slice(LPK[k][1][v][i],LPK[k][1][v][i+1])],{type:'audio/mpeg'})))).catch(e=>{delete packs[v+k];throw e});
 function hush(){turn++;au.onended=au.onerror=null;au.pause();try{speechSynthesis.cancel()}catch(e){}}
 const robot=t=>new Promise(r=>{try{const u=new SpeechSynthesisUtterance(t);u.lang=/[\u4e00-\u9fff]/.test(t)?'zh-TW':'en-US';u.rate=.8;u.onend=u.onerror=r;speechSynthesis.speak(u);setTimeout(r,4000)}catch(e){r()}});
 /* 一句接一句唸完才 resolve；被下一次 say 打斷也會 resolve */
 async function say(list){
   hush();const me=turn;
-  for(const t of list.filter(Boolean)){if(me!==turn)return;const i=LINES.indexOf(t),j=i<0?LINES2.indexOf(t):-1;let u;
-    if(i>=0||j>=0)try{u=i>=0?(await pack(S.voice))[i]:(await pack(S.voice,2))[j]}catch(e){}
+  for(const t of list.filter(Boolean)){if(me!==turn)return;const k0=['','2','3'].find(k=>LPK[k][0].includes(t));let u;
+    if(k0!==undefined)try{u=(await pack(S.voice,k0))[LPK[k0][0].indexOf(t)]}catch(e){}
     if(me!==turn)return;
     if(!u){await robot(t);continue}
     await new Promise(r=>{const end=()=>{clearTimeout(k);r()},k=setTimeout(end,7000);au.onended=au.onerror=end;au.onpause=()=>{if(me!==turn)end()};au.src=u;au.play().catch(end)})}
@@ -53,11 +55,11 @@ const again=(el,c)=>{if(!el)return;el.classList.remove(c);void el.getBoundingCli
 const stk=w=>`<button class="stk ${got(w)?'':'off'} ${W[w].g==='magic'?'m':''}" data-w="${w}" aria-label="${got(w)?w:'還沒收集到'}">${pic(w)}${wc(w,2)?svg('0 0 40 40',star,'class="st"'):''}<span class="en">${got(w)?w:'?'}</span></button>`;
 const confetti=()=>range(22).map(i=>`<i class="bit" style="left:${R(100)}%;background:${['#ffc845','#ff7d6e','#46d3d6','#fff6e0'][i%4]};animation-delay:-${Math.random()*2.6}s"></i>`).join('');
 async function win(){
-  busy=true;yay();S.me.stars++;if(miss<=G[cur].q-1)S.lv[cur]=lv()+1;const nw=[...new Set(fresh)];fresh=[];save();await wait(900);
+  busy=true;yay();const kl=Park.keysLeft();S.me.stars++;if(miss<=G[cur].q-1)S.lv[cur]=lv()+1;const nw=[...new Set(fresh)];fresh=[];save();await wait(900);
   const h=pick([SAY.g1,SAY.g2,SAY.g3,SAY.g4]);let foot=`你有 ${stars()} 顆星`;if(!rested&&Date.now()-began>12e5){rested=true;foot='玩了 20 分鐘囉，站起來看看遠遠的地方吧'}
-  $('over').innerHTML=confetti()+`<div class="card">${nw.length?'':pic(pick(['monkey','frog','lion','rabbit','fox']))}<h2 class="en" id="oT">${h}</h2>${nw.length?`<p>收集到新貼紙！點一下聽聽看</p><div class="new">${nw.map(stk).join('')}</div>`:''}<p>${foot}</p><div class="col"><button class="big" id="wN">再玩一次</button><button class="big soft" id="wH">回小島</button></div></div>`;
+  $('over').innerHTML=confetti()+`<div class="card">${nw.length?'':pic(pick(['monkey','frog','lion','rabbit','fox']))}<h2 class="en" id="oT">${h}</h2>${nw.length?`<p>收集到新貼紙！點一下聽聽看</p><div class="new">${nw.map(stk).join('')}</div>`:''}<p>${foot}</p>${Park.gift()}<div class="col"><button class="big" id="wN">再玩一次</button><button class="big soft" id="wH">回小島</button></div></div>`;
   $('over').hidden=false;$('over').querySelectorAll('.stk').forEach(b=>b.onclick=()=>{again(b,'pop');say([T.w(b.dataset.w)])});
   $('wN').onclick=()=>{tap();begin()};$('wH').onclick=()=>{tap();location.hash='home'};$('wN').focus({preventScroll:true});
-  say([h,nw.length&&SAY.stick,...nw.map(T.w)]);
+  say([h,nw.length&&SAY.stick,...nw.map(T.w),Park.keysLeft()>kl&&Park.key]);
 }
 function begin(){tok++;busy=false;miss=0;$('over').hidden=true;tray.innerHTML='';stage.onclick=stage.onkeydown=null;$('ttl').innerHTML=`${G[cur].name}<small>第 ${lv()+1} 關</small>`;G[cur].start()}

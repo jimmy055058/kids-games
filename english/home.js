@@ -12,6 +12,7 @@ const ZONE=[['動物海灘','聽懂動物、顏色和位置','#7a5bd0',['magic',
 $('doors').innerHTML=ZONE.map(([n,t,c,g,d])=>`<section class="door" style="--c:${c}${d?';--t:var(--ink)':''}"><div><h2>${n}</h2><p>${t}</p><div class="two">${g.map(k=>`<a class="tile" href="#${k}">${GP[k]()}<b>${G[k].name}</b><i class="en">${G[k].en}</i><small data-g="${k}"></small></a>`).join('')}</div></div></section>`).join('')+`<a class="door" href="#book" style="--c:#ffe08a;--t:var(--ink)"><span>${svg('0 0 200 150',`<rect x="22" y="14" width="156" height="124" rx="14" fill="#e8432e"/><rect x="32" y="20" width="136" height="112" rx="8" fill="#fff6e0"/><path d="M100 20V132" stroke="#e2cfa0" stroke-width="4"/>`+put(A.lion,36,26,.54)+put(PIC.apple,108,26,.5)+put(PIC.rocket,38,82,.46)+put(PIC.cake,108,80,.48))}<span><b>貼紙圖鑑</b><i class="en">My Stickers</i><small id="bn"></small></span></span></a><a class="door" href="../forest/" style="--c:#8fd05c;--t:var(--ink)"><span>${svg('0 0 200 150',put(tree,0,30,1.1)+put(house,96,34,1)+put(A.fox,62,70,.7))}<span><b>去小腦袋森林</b><i>動腦筋和拇指遊戲</i></span></span></a>`;
 $('doors').onclick=e=>{const a=e.target.closest('a');if(a&&a.hash&&a.getAttribute('href')[0]==='#'){e.preventDefault();tap();location.hash=a.hash}};
 function home(){
+  $('pkDoor')?.remove();$('doors').insertAdjacentHTML('afterbegin',Park.entry());
   $('stars').textContent=stars();document.querySelectorAll('[data-g]').forEach(e=>e.textContent=`第 ${(S.lv[e.dataset.g]||0)+1} 關`);$('bn').textContent=`${WL.filter(got).length} / ${WL.length} 張`;
   const an=WL.filter(w=>W[w].g==='animals'&&got(w));$('beach').innerHTML=(an.length?an:['monkey','penguin']).map(w=>`<button data-w="${w}" aria-label="${w}">${pic(w)}</button>`).join('');
   $('beach').onclick=e=>{const b=e.target.closest('button');if(b){again(b.firstChild,'pop');say([T.w(b.dataset.w)])}};
@@ -22,7 +23,7 @@ function home(){
 function opts(){$('who').innerHTML=VO.map(v=>`<button data-v="${v[0]}" aria-pressed="${v[0]===S.voice}">${v[1]}</button>`).join('');$('who').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.voice=b.dataset.v;save();opts();ready();say([SAY.hi,T.make('frog','big'),T.want(2,'apple')])});
   $('oSound').textContent='音效：'+(S.sound?'開':'關');$('oSound').setAttribute('aria-pressed',S.sound);$('oReset').textContent='從頭開始'}
 $('oSound').onclick=()=>{S.sound=!S.sound;save();opts();tap()};
-$('oReset').onclick=()=>{const b=$('oReset');if(b.textContent==='從頭開始'){b.textContent='再按一次，星星和貼紙都會清空';return}S.me=blank();S.ot=blank();S.lv={};S.ep=Date.now();save();home()};
+$('oReset').onclick=()=>{const b=$('oReset');if(b.textContent==='從頭開始'){b.textContent='再按一次，星星、貼紙和動物園都會清空';return}S.me=blank();S.ot=blank();S.lv={};S.zoo=[];S.met=[];S.ep=Date.now();save();home()};
 
 function book(){
   $('book').innerHTML=`<div class="bar"><button class="ic" id="kBack" aria-label="回小島">${$('bBack').innerHTML}</button><h2>貼紙圖鑑<small>${WL.filter(got).length} / ${WL.length} 張</small></h2><span style="width:48px"></span></div>`+GROUP.map(([g,z])=>`<section><h3>${z}</h3><div class="grid">${WL.filter(w=>W[w].g===g).map(stk).join('')}</div></section>`).join('');
@@ -37,9 +38,9 @@ $('bBack').innerHTML=svg('0 0 40 40',`<path d="M24 8L12 20L24 32" ${ln}/>`);
 $('bHint').innerHTML=svg('0 0 40 40',`<path d="M14 27Q14 23 11 20A12 12 0 1 1 29 20Q26 23 26 27Z" fill="#ffc845" stroke="#2a2148" stroke-width="3" stroke-linejoin="round"/><path d="M15 33H25" ${ln}/>`);
 $('bSay').innerHTML=svg('0 0 40 40',`<path d="M6 15H13L22 8V32L13 25H6Z" fill="#2a2148"/><path d="M27 14Q31 20 27 26M32 10Q39 20 32 30" ${ln}/>`);
 $('bBack').onclick=()=>{tap();location.hash='home'};$('bHint').onclick=()=>{if(busy)return;tap();G[cur].hint()};$('bSay').onclick=()=>{if(!busy)say(last)};
-function route(){const h=location.hash.slice(1),v=G[h]?'play':h==='book'?'book':'home';if(!$('home').hidden&&v!=='home')homeY=scrollY;tok++;hush();$('over').hidden=true;fresh=[];
-  for(const i of['home','book','play'])$(i).hidden=i!==v;cur=null;
-  if(v==='play'){cur=h;$('play').style.setProperty('--c',G[h].bg);pack(S.voice).catch(()=>{});begin()}else if(v==='book'){book();scrollTo(0,0)}else{home();scrollTo(0,homeY)}}
+function route(){const h=location.hash.slice(1),v=G[h]?'play':h==='book'?'book':/^zoo(-\d+)?$/.test(h)?'park':'home';if(!$('home').hidden&&v!=='home')homeY=scrollY;tok++;hush();$('over').hidden=true;fresh=[];
+  for(const i of['home','book','park','play'])$(i).hidden=i!==v;cur=null;
+  if(v==='play'){cur=h;$('play').style.setProperty('--c',G[h].bg);pack(S.voice).catch(()=>{});begin()}else if(v==='book'){book();scrollTo(0,0)}else if(v==='park'){Park.open(h)}else{home();scrollTo(0,homeY)}}
 /* 兩包聲音都下載好，就可以離線玩（畫面不能關掉） */
-const ready=()=>keepOffline($('off'),['','2'].map(k=>`voice-${S.voice}${k}-tw.mp3`));
+const ready=()=>keepOffline($('off'),['','2','3'].map(k=>`voice-${S.voice}${k}-tw.mp3`));
 addEventListener('hashchange',route);route();ready();

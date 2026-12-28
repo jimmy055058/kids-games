@@ -45,13 +45,13 @@ saved=()=>{if(ref&&docs)later()};
 const ORD=['magic','monster','letters','hide','pizza','spell','simon','ship','story','duo'];
 const sum=t=>{let n=7;for(const c of t)n=(n*31+c.charCodeAt(0))%1296;return n.toString(36).padStart(2,'0')};
 const HALF=20,bits=f=>range(HALF).map(i=>range(5).reduce((a,j)=>a|(WL[i*5+j]&&f(WL[i*5+j])?1<<j:0),0).toString(32)).join('');
-const makeCode=()=>{const t=Math.min(stars(),46655).toString(36).padStart(3,'0')+range(10).map(i=>Math.min(S.lv[ORD[i]]||0,35).toString(36)).join('')+(bits(got)+bits(w=>wc(w,2))).replace(/0+$/,'');return(t+sum(t)).toUpperCase().replace(/.{4}(?=.)/g,'$&-')};
+const makeCode=()=>{const t=Math.min(stars(),46655).toString(36).padStart(3,'0')+range(10).map(i=>Math.min(S.lv[ORD[i]]||0,35).toString(36)).join('')+((b,z)=>z?b+z:b.replace(/0+$/,''))(bits(got)+bits(w=>wc(w,2)),(S.zoo||[]).map(z=>(z+1).toString(36)).join(''));return(t+sum(t)).toUpperCase().replace(/.{4}(?=.)/g,'$&-')};
 function readCode(x){x=x.normalize('NFKC').toLowerCase().replace(/[^0-9a-z]/g,'');const t=x.slice(0,-2);if(t.length<13||sum(t)!==x.slice(-2))return null;
-  const lv={},b=t.slice(13).padEnd(HALF*2,'0'),on=o=>WL.filter((_,i)=>parseInt(b[o+(i/5|0)],32)>>i%5&1);ORD.forEach((k,i)=>lv[k]=parseInt(t[3+i],36));return{stars:parseInt(t.slice(0,3),36),lv,got:on(0),said:on(HALF)}}
+  const lv={},b=t.slice(13).padEnd(HALF*2,'0'),on=o=>WL.filter((_,i)=>parseInt(b[o+(i/5|0)],32)>>i%5&1);ORD.forEach((k,i)=>lv[k]=parseInt(t[3+i],36));return{stars:parseInt(t.slice(0,3),36),lv,got:on(0),said:on(HALF),zoo:[...t.slice(13+HALF*2)].map(c=>parseInt(c,36)-1).filter(z=>z>=0&&z<10)}}
 window.Sync={makeCode,readCode};
 $('mvOut').onclick=()=>{tap();$('mvIn').hidden=true;$('mvBox').hidden=false;$('mvCode').value=makeCode();$('mvMsg').textContent='把這串密碼存起來，或傳到另一台，在那邊按「輸入搬家密碼」。之後又玩了新的，要再拿一次。'};
 $('mvCopy').onclick=async()=>{const e=$('mvCode');e.focus();e.select();let ok=false;try{await navigator.clipboard.writeText(e.value);ok=true}catch(_){try{ok=document.execCommand('copy')}catch(_){}}$('mvMsg').textContent=ok?'複製好了。':'請長按密碼，自己選「拷貝」。'};
 $('mvGo').onclick=()=>{tap();$('mvBox').hidden=true;$('mvIn').hidden=false;$('mvMsg').textContent='';$('mvText').focus()};
 $('mvIn').onsubmit=e=>{e.preventDefault();const c=readCode($('mvText').value);if(!c){$('mvMsg').textContent='密碼好像少了幾個字，或有打錯，再看一次。';return}
-  S.me.stars+=Math.max(0,c.stars-stars());for(const k in c.lv)S.lv[k]=Math.max(S.lv[k]||0,c.lv[k]);c.got.forEach(w=>{while(!got(w))add(w,0)});c.said.forEach(w=>add(w,2));save();show();$('mvText').value='';$('mvIn').hidden=true;$('mvMsg').textContent=`搬好了！現在有 ${stars()} 顆星、${WL.filter(got).length} 張貼紙。`};
+  S.me.stars+=Math.max(0,c.stars-stars());for(const k in c.lv)S.lv[k]=Math.max(S.lv[k]||0,c.lv[k]);c.got.forEach(w=>{while(!got(w))add(w,0)});c.said.forEach(w=>add(w,2));S.zoo=[...new Set([...(S.zoo||[]),...c.zoo])];save();show();$('mvText').value='';$('mvIn').hidden=true;$('mvMsg').textContent=`搬好了！現在有 ${stars()} 顆星、${WL.filter(got).length} 張貼紙。`};
 }

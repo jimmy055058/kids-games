@@ -313,6 +313,7 @@ async function win(line,said=line,title){
   const head=come?`哇，${PET[come[0]].name}來了！`:title?title:miss>1?'你一直試，成功了！':pick(['你想得好仔細！','哇，你發現了！','好聰明的方法！','做到了！']);
   let foot=nf?`再 ${nf[1]-S.stars} 顆星，就有新朋友來`:'一百二十隻動物都到齊了，你好厲害';
   if(!rested&&Date.now()-began>12e5){rested=true;foot='玩了 20 分鐘囉，站起來看看遠遠的地方吧'}
+  if(come&&!rested)try{const z=ZOO.findIndex(g=>g.L.some(a=>a.id===come[0]));if((JSON.parse(localStorage.getItem('english-island')||'{}').zoo||[]).includes(z))foot='牠也要搬進英文小島的動物園！'}catch(e){}
   const pr=FR.filter(f=>f[1]<=S.stars).pop()[1],need=nf?nf[1]-pr:0,got=S.stars-pr;
   $('win').innerHTML=(range(22).map(i=>`<i class="bit" style="left:${R(100)}%;background:${['#ffc845','#ff7d6e','#46d3d6','#fff6e0'][i%4]};animation-delay:-${Math.random()*2.6}s"></i>`).join(''))+
    `<div class="card">${pet(come?come[0]:pick(here())[0],'class="who"')}<h2 id="wT">${head}</h2><p>${come?PET[come[0]].fact:line||''}</p>
@@ -601,7 +602,7 @@ const tile=(k,big)=>{const[v,a]=big?ART[k]:ICON[k];return`<a class="tile ${big?'
 $('bands').innerHTML=AREA.map(([n,t,c,f,d],i)=>`<section class="hill ${d?'dark':''}" style="--c:${c}"><div><h2>${n}</h2><span class="tag">${t}</span><div class="tiles">${tile(f,true)}${Object.keys(G).filter(k=>k!==f&&G[k].area===i).map(k=>tile(k)).join('')}</div></div></section>`).join('');
 $('bands').onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();tap();location.hash=a.hash}};
 $('tips').innerHTML=AREA.map(([n,t],i)=>`<details><summary>${n}（${t}）</summary><dl>${Object.values(G).filter(g=>g.area===i).map(g=>`<dt>${g.name}</dt><dd>${g.tip}</dd>`).join('')}</dl></details>`).join('');
-$('isle').innerHTML=`<div style="display:flex;align-items:center;gap:14px">${svg('0 0 120 90','<ellipse cx="60" cy="74" rx="58" ry="15" fill="#ffe2a0"/><path d="M34 72Q38 44 30 24" stroke="#8a5636" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M30 24Q8 14 2 32Q18 24 30 24Q12 34 12 50Q22 34 30 24Q42 34 50 46Q50 28 30 24Q48 10 62 26Q52 6 30 24Q28 4 14 4Q16 16 30 24" fill="#2f9a56"/>'+put(A.monkey,52,28,.52),'style="width:42%;flex:none"')}<div><h2>去英文小島</h2><p>用聽的學英文，十款遊戲</p></div></div>`;
+$('isle').innerHTML=`<div style="display:flex;align-items:center;gap:14px">${svg('0 0 120 90','<ellipse cx="60" cy="74" rx="58" ry="15" fill="#ffe2a0"/><path d="M34 72Q38 44 30 24" stroke="#8a5636" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M30 24Q8 14 2 32Q18 24 30 24Q12 34 12 50Q22 34 30 24Q42 34 50 46Q50 28 30 24Q48 10 62 26Q52 6 30 24Q28 4 14 4Q16 16 30 24" fill="#2f9a56"/>'+put(A.monkey,52,28,.52),'style="width:42%;flex:none"')}<div><h2>去英文小島</h2><p>帶動物住進動物園</p></div></div>`;
 $('starIc').innerHTML=svg('0 0 40 40',star);
 function home(){
   $('stars').textContent=S.stars;const n=nextFriend(),h=here(),nw=fresh().length;
